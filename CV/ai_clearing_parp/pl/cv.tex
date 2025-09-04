@@ -1,0 +1,195 @@
+\documentclass[letterpaper,10.8pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{polski}
+\usepackage[utf8]{inputenc}
+
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.375in}
+\addtolength{\evensidemargin}{-0.375in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1in}
+
+\urlstyle{rm}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-3pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[2]{
+  \item\small{
+    \textbf{#1}{: #2 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeItemWithoutTitle}[1]{
+  \item\small{
+    {\vspace{-2pt}}
+  }
+}
+
+
+
+
+\newcommand{\resumeSubItem}[2]{\resumeItem{#1}{#2}\vspace{-4pt}}
+
+\renewcommand{\labelitemii}{$\circ$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  CV STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+
+%----------HEADING-----------------
+\begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+  	{{\LARGE inż. Krzysztof Rudnicki}} & E-mail: \href{mailto:krzysztofrudnicki0@protonmail.com}{krzysztofrudnicki0@protonmail.com}\\
+  \href{https://www.linkedin.com/in/kuchy}{https://www.linkedin.com/in/kuchy} \\
+  \href{https://github.com/kuhyx}{https://github.com/kuhyx} \\
+
+\end{tabular*}
+
+
+%-----------EDUCATION-----------------
+\section{Edukacja}
+
+      	{Politechnika Warszawska} \\
+      \resumeSubHeadingListStart
+        \resumeSubItem{Inżynier} {Informatyka, 2019 -- 2023}
+        \resumeSubItem{Magister} {Informatyka, 2023 -- obecnie}
+        \resumeSubHeadingListEnd
+
+    %-----------EXPERIENCE-----------------
+\section{Doświadczenie zawodowe}
+    {AI Clearing}{ [Warszawa]} \\
+    {Inżynier Full‑stack}{ czerwiec 2022 -- obecnie [14 miesięcy]}
+
+      \resumeSubHeadingListStart
+        \resumeSubItem{Rozwiązanie full‑stack do wysyłania bardzo dużej liczby plików}
+        {Autorskie rozwiązanie umożliwiające szybkie przesyłanie bardzo wielu plików (ponad 20 tys., maks. 100 tys.), stworzone z użyciem \textbf{React, TypeScript} (frontend) oraz \textbf{FastAPI, Python} z zapytaniami \textbf{SQL} (backend); używane codziennie przez klientów i podwykonawców, przyspieszające wewnętrzne procesy firmy}
+        \resumeSubItem{Czat dla asystenta AI}
+        {Aplikacja zbudowana w \textbf{React, TypeScript} (frontend) i \textbf{FastAPI, Python} z zapytaniami \textbf{SQL} (backend), wysyłająca pytania użytkownika i prezentująca odpowiedzi asystenta; obsługa mikrofonu i audio czatu, niestandardowe interakcje pozwalające asystentowi AI np. zaznaczać obiekty na mapie}
+        \resumeSubItem{Rozwój i utrzymanie istniejącej platformy}{
+          Usprawnianie istniejących funkcji, rozwijanie nowych oraz naprawa błędów, czasem 
+          pod presją czasu i z dostarczaniem rezultatów.
+          	\textbf{React, TypeScript, FastAPI, Python, SQL}
+        }
+        \resumeSubItem{Code review}
+        {Analiza i recenzowanie kodu na frontendzie i backendzie}
+\resumeSubHeadingListEnd
+
+    {Delta Electronics Sp. z o. o.}{ [Warszawa]} \\
+    {Frontend Developer}{ listopad 2022 -- lipiec 2024 [18 miesięcy]}
+
+      \resumeSubHeadingListStart
+        \resumeSubItem{Strona do konfiguracji API zarządzającego siecią ładowarek do samochodów elektrycznych}
+        {Samodzielne stworzenie od zera aplikacji do konfiguracji, 
+        utrzymania, usuwania błędów i prezentacji statusu ładowarek, 
+        w tym dashboard z poborem energii z sieci na danych na żywo z WebSocket, 
+        wizualizacja w \textbf{ChartJS}. 
+        Komunikacja z wcześniej istniejącym API równolegle rozwijanym do 
+        strony przez WebSocket. Projekt w 
+        \textbf{Angular, TypeScript, SCSS, HTML, Tailwind}. 
+        Przed rozpoczęciem kodowania przygotowana dokumentacja, 
+        aktualizowana wraz z pracami nad projektem }
+        \resumeSubItem{Strona do zarządzania automatycznymi testami oprogramowania ładowarek}
+        {Aplikacja \textbf{Angular} komunikująca się z backendem \textbf{Nest} i bazą \textbf{Postgres} (przez \textbf{Prisma}) do tworzenia, projektowania i uruchamiania automatycznych testów oprogramowania ładowarek EV. Całość wykonana przeze mnie od podstaw}
+        \resumeSubItem{Skrypt Bash uruchamiający tester kabli}{Skrypt \textbf{Bash} 
+         sterujący routerem Teltonika RUT955 w celu włączania i 
+         wyłączania styczników, przesuwania kabli ładowarki do przodu i 
+         do tyłu w testach wytrzymałościowych}
+        \resumeSubItem{Konwersja starego oprogramowania konfiguracyjnego na nowoczesną stronę}
+        {Strona w \textbf{Angular}, będąca modernizacją starego serwisu do składania zamówień na ładowarki EV}
+\resumeSubHeadingListEnd
+
+
+    {Radioactive Rat Sp. z o. o.}{ [Warszawa]} \\
+    {Junior Full‑stack Developer}{ styczeń 2022 -- listopad 2022 [11 miesięcy]}
+
+      \resumeSubHeadingListStart
+        \resumeSubItem{Tworzenie i utrzymanie serwisu crowdfundingowego dla klienta biznesowego}
+          {Rozwój i utrzymanie projektu — poprawki błędów zgłaszanych przez testerów i funkcjonalności zamawiane przez klienta; głównie frontend: \textbf{Angular, TypeScript}. Dodatkowo prace nad botem Twitch w \textbf{NodeJS}}
+          \resumeSubItem{Wdrożenie kiosku telemedycznego}
+          {Przygotowanie systemu Ubuntu dla aplikacji kioskowej Electron: konfiguracja systemu, ekranu, autostartu, blokady wyjścia z kiosku, nasłuchiwanie zdarzeń; tworzenie dokumentacji konfiguracji. Głównie języki skryptowe — \textbf{bash} i biblioteki TypeScript do nasłuchiwania i reagowania na zdarzenia}
+          \resumeSubItem{Anticheat do gry mobilnej}{Stworzenie od zera rozwiązania antycheatowego do gry mobilnej: nasłuchiwanie zdarzeń na froncie, weryfikacja i wysyłka danych, integracja frontu i backendu, zapisywanie danych przez GraphQL. Głównie \textbf{Nest} i \textbf{TypeScript}}
+    
+\resumeSubHeadingListEnd
+
+\section{Wolontariat}
+  	\textbf{Studenckie stowarzyszenie twórców gier POLYGON} \\
+  Wiceprezes stowarzyszenia, styczeń 2022 -- październik 2022 \\
+  Prezes stowarzyszenia, październik 2022 -- listopad 2024 \\
+    Odpowiedzialny za zarządzanie największym w Polsce studenckim stowarzyszeniem twórców gier, podział zadań, organizację wykładów,
+    projektów semestralnych, wnioskowanie o dofinansowania z uczelni
+
+  	\textbf{Grupa teatralna Politechniki Warszawskiej} \\
+  Aktor, listopad 2024 -- obecnie \\
+    Doskonalenie umiejętności prezentacyjnych, praca zespołowa i występy pod presją publiczności
+%
+%--------PROGRAMMING SKILLS------------
+\section{Umiejętności}
+	\resumeSubHeadingListStart
+	\resumeSubItem{Języki programowania}{\textbf{TypeScript}, C++, JavaScript, HTML, CSS i SCSS, C, C\#, x86, MIPS}
+    \resumeSubItem{Języki skryptowe}{bash, Python, SQL}
+    \resumeSubItem{Frameworki i biblioteki}{\textbf{React}, Angular, FastAPI, Nest, Tailwind, Electron, Ionic, React}
+    \resumeSubItem{Języki składu}{\LaTeX, Markdown}
+	\resumeSubItem{Narzędzia}{\textbf{Git}, GitHub, GitLab, Copilot, JSON, ChartJS, Linux, Node.js, Docker, OpenGL, Unity, Qt, SFML, GLFW, GLSL, Matlab, KiCad, Microsoft Office}
+    \resumeSubItem{Kompetencje miękkie}{Przywództwo, zarządzanie czasem, praca zespołowa, praca samodzielna, inicjatywa, \textbf{doprowadzanie spraw do końca}}
+    \resumeSubItem{Języki}{Polski — ojczysty \\ Angielski — C2}
+\resumeSubHeadingListEnd
+
+
+
+
+
+%-----------PROJECTS-----------------
+\section{Projekty niekomercyjne}
+\resumeSubHeadingListStart
+\resumeSubItem{Aplikacja łącząca osoby ze mediatorami}{Powstała w 48 godzin podczas hackathonu prawniczego, aplikacja dostosowana do urządzeń mobilnych, stworzona w \textbf{Angular} z backendem \textbf{Python} \& \textbf{Flask}; umożliwia opisanie sprawy, wyliczenie kosztu i czasu oraz zaproponowanie mediatora do jej rozwiązania \href{https://github.com/kuhyx/ARAI}{https://github.com/kuhyx/ARAI}}
+\resumeSubItem{Pozostałe projekty studenckie i drobne snippet'y}{Pozostałe projekty studenckie: \href{https://github.com/kuhyx/WUT_Computer_Science}{LINK}, różne drobne fragmenty kodu: \href{https://github.com/kuhyx/testsAndMisc}{LINK} }
+\resumeSubItem{Gra labirynt na Slavic Game Jam}{Stworzona w kilka godzin w zespole 5‑osobowym, kooperacyjna gra, w której gracze przemierzają labirynt, a każdy ma dostęp tylko do części informacji \href{https://github.com/kuhyx/slavic_game_jam}{LINK}}
+\resumeSubItem{Skrypty konfiguracyjne Linuksa}{Skrypty automatyzujące pracę w Linuksie i zwiększające produktywność \href{https://github.com/kuhyx/linux-configuration}{LINK}}
+\resumeSubItem{Terminalowa aplikacja ToDo}{Minimalistyczna aplikacja terminalowa dla systemu Windows do tworzenia i zarządzania
+listami zadań; posiada tworzenie, usuwanie, edycję, automatyczne powtarzanie i wybór zadań pozostałych do wykonania. Napisana w
+C++ z użyciem standardowych bibliotek, link: \href{https://github.com/kuhyx/toDo}{https://github.com/kuhyx/toDo}}
+\resumeSubItem{Gra strategiczna na projekt zaliczeniowy}{Stworzona w trzyosobowym zespole w Unity; implementacja ruchu
+żołnierzy, komunikacji między oddziałami, tworzenia nowych jednostek, siatki pól (tilemap), link: \href{https://github.com/kuhyx/E-PSYOPS}{https://github.com/kuhyx/E-PSYOPS}}
+\resumeSubItem{ Cyfrowa wersja gry „Hey, That’s My Fish!”}{Implementacja w C planszowej gry „Hey, That’s My Fish!”,
+możliwość rozgrywki jedno- i wieloosobowej; prosty algorytm gracza AI, gra na ręcznie tworzonych mapach, \href{https://github.com/kuhyx/WUT_Computer_Science/tree/main/Programming/EPFU/penguins}{LINK}}
+\resumeSubItem{Puzzle}{Program w \textbf{x86 assembler, C} i \textbf{MIPSie} dzielący obraz na małe (definiowane przez użytkownika) elementy przypominające puzzle. \href{https://github.com/kuhyx/WUT_Computer_Science/tree/main/Programming/ECOAR}{LINK}}
+\resumeSubItem{Projekty Unity}{Prace w grupach: gra shoot’em up — \href{https://github.com/BartDrown/polygon-21z}{LINK} oraz gra zręcznościowa z jazdą samochodem i strzelaniem do innych pojazdów \href{https://gitlab.com/Maciekxdabu/polygon-22l-samochdzik}{LINK}} 
+\resumeSubHeadingListEnd
+
+\section{RODO}
+Wyrażam zgodę na przetwarzanie moich danych osobowych na potrzeby przeprowadzenia rekrutacji na stanowisko,
+na które aplikuję
+
+\end{document}
