@@ -1,12 +1,25 @@
 #!/usr/bin/env python3
-"""
-Generates and compiles bilingual CV (English + Polish).
+"""Generate and compile the bilingual CV (English + Polish) from cv.json.
+
+The CV content is the single source of truth in ``cv.json``; this script
+renders it into a bilingual LaTeX document (using the ``\\bil{pl}{en}`` toggle
+macro) and compiles the English and Polish PDFs. The website reads the same
+``cv.json`` and renders it in the browser, so both stay in agreement.
 
 Usage:
     python3 build_cv.py          # writes cv.tex, compiles cv-en.pdf and cv-pl.pdf
 """
 
-CONTENT = r"""\documentclass[letterpaper,10.8pt]{article}
+from __future__ import annotations
+
+import json
+import pathlib
+import re
+from typing import Any
+
+# LaTeX preamble, macros, and the (rarely changing) heading are kept verbatim as
+# a template; only the section bodies below are generated from cv.json.
+TEMPLATE_HEAD = r"""\documentclass[letterpaper,10.8pt]{article}
 
 \usepackage{latexsym}
 \usepackage[empty]{fullpage}
@@ -28,37 +41,6 @@ CONTENT = r"""\documentclass[letterpaper,10.8pt]{article}
 
 % Bilingual shorthand: \bil{Polish}{English}
 \newcommand{\bil}[2]{\ifpolish #1\else #2\fi}
-
-% ============================================================
-% Auto-calculate AI Clearing duration from June 2024
-% ============================================================
-\newcount\aiyears
-\newcount\aimonths
-\aiyears=\year \advance\aiyears by -2024
-\aimonths=\month \advance\aimonths by -6
-\ifnum\aimonths<0
-  \advance\aimonths by 12
-  \advance\aiyears by -1
-\fi
-\newcommand{\aiclearingduration}{%
-  \ifnum\aiyears>0
-    \the\aiyears\space
-    \ifpolish
-      \ifnum\aiyears=1 rok\else\ifnum\aiyears<5 lata\else lat\fi\fi
-    \else
-      year\ifnum\aiyears>1 s\fi
-    \fi
-  \fi
-  \ifnum\aimonths>0
-    \ifnum\aiyears>0 \bil{ i }{ and }\fi
-    \the\aimonths\space
-    \ifpolish
-      \ifnum\aimonths=1 miesi\k{a}c\else\ifnum\aimonths<5 miesi\k{a}ce\else miesi\k{e}cy\fi\fi
-    \else
-      month\ifnum\aimonths>1 s\fi
-    \fi
-  \fi
-}
 
 \pagestyle{fancy}
 \fancyhf{}
@@ -119,157 +101,285 @@ CONTENT = r"""\documentclass[letterpaper,10.8pt]{article}
   \href{https://www.linkedin.com/in/kuchy}{linkedin.com/in/kuchy} & \bil{Tel.}{Phone}: +48 516 501 330 \\
   \href{https://github.com/kuhyx}{github.com/kuhyx} \\
 \end{tabular*}
+"""
 
-%----------SUMMARY-----------------
-\section{\bil{Podsumowanie}{Summary}}
-\ifpolish
-In\.{z}ynier full-stack z ponad 4-letnim do\'swiadczeniem komercyjnym w tworzeniu aplikacji webowych.
-Bieg\l{}y w ekosystemach React, TypeScript, Angular oraz Python.
-Samodzielnie dostarcza kompletne produkty od projektu po wdro\.{z}enie.
-\else
-Full-stack engineer with over 4 years of commercial experience building web applications.
-Proficient in React, TypeScript, Angular, and Python ecosystems.
-Proven track record of independently delivering complete products from design through deployment.
-\fi
-
-%-----------EDUCATION-----------------
-\section{\bil{Edukacja}{Education}}
-
-      \textbf{\bil{Politechnika Warszawska}{Warsaw University of Technology}} \\
-      \resumeSubHeadingListStart
-        \resumeSubItem{\bil{Tytu\l{} in\.{z}yniera}{Engineering Degree}} {\bil{Informatyka}{Computer Science}, 2019--2023}
-        \resumeSubItem{\bil{Tytu\l{} magistra}{Master's Degree}} {\bil{Informatyka}{Computer Science}, 2023--2026, \bil{ocena na dyplomie}{diploma grade}: 5.0/5.0}
-      \resumeSubHeadingListEnd
-
-%-----------EXPERIENCE-----------------
-\section{\bil{Do\'swiadczenie zawodowe}{Professional Experience}}
-
-    %--- AI Clearing ---
-    {AI Clearing, \bil{Warszawa}{Warsaw}} \\
-    {Full-Stack Engineer, \bil{czerwiec}{June} 2024 -- \bil{obecnie}{present} [\aiclearingduration]}
-
-      \resumeSubHeadingListStart
-\ifpolish
-        \resumeSubItem{Platforma do przesy\l{}ania du\.{z}ej liczby plik\'ow}
-        {Samodzielnie zaprojektowane i dostarczone rozwi\k{a}zanie full-stack obs\l{}uguj\k{a}ce 20\,000--100\,000 plik\'ow w jednej partii, u\.{z}ywane codziennie przez klient\'ow i podwykonawc\'ow, zast\k{e}puj\k{a}ce r\k{e}czny proces i znacz\k{a}co przyspieszaj\k{a}ce wewn\k{e}trzne obiegi pracy. \textbf{React, TypeScript, FastAPI, Python, SQL}}
-        \resumeSubItem{Czat dla asystenta AI}
-        {Interfejs czatu asystenta AI z wej\'sciem g\l{}osowym, odpowiedziami audio w czasie rzeczywistym i interaktywnymi kontrolkami mapy, umo\.{z}liwiaj\k{a}cy u\.{z}ytkownikom odpytywanie danych i manipulowanie obiektami geoprzestrzennymi bezpo\'srednio z konwersacji. \textbf{React, TypeScript, FastAPI, Python, SQL}}
-        \resumeSubItem{Rozw\'oj i utrzymanie platformy}
-        {Dostarczonych ponad 290 merge request\'ow w repozytoriach frontend i backend, obejmuj\k{a}cych ponad 1\,000 plik\'ow. G\l{}\'owne obszary: konfiguracja danych, narz\k{e}dzia kontroli jako\'sci, wizualizacje map i internacjonalizacja w 10 j\k{e}zykach. \textbf{React, TypeScript, FastAPI, Python}}
-\else
-        \resumeSubItem{Large-scale file upload platform}
-        {Solely designed and delivered a full-stack file upload platform handling 20,000--100,000 files per batch, used daily by clients and contractors, replacing a manual process and significantly accelerating internal workflows. \textbf{React, TypeScript, FastAPI, Python, SQL}}
-        \resumeSubItem{AI assistant chat interface}
-        {Built an AI assistant chat with voice input, real-time audio responses, and interactive map controls, enabling users to query data and manipulate geospatial objects directly from conversations. \textbf{React, TypeScript, FastAPI, Python, SQL}}
-        \resumeSubItem{Platform development and maintenance}
-        {Shipped 290+ merge requests across frontend and backend repositories, touching 1,000+ files. Key areas: data configuration tooling, quality-assurance workflows, map visualisations, and internationalisation across 10 locales. \textbf{React, TypeScript, FastAPI, Python}}
-\fi
-\resumeSubHeadingListEnd
-
-    %--- Delta Electronics ---
-    {Delta Electronics Sp.\ z o.\ o., \bil{Warszawa}{Warsaw}} \\
-    {Frontend Developer, \bil{listopad}{November} 2022 -- \bil{lipiec}{July} 2024 [1.5 \bil{roku}{years}]}
-
-      \resumeSubHeadingListStart
-\ifpolish
-        \resumeSubItem{Dashboard konfiguracji sieci \l{}adowarek EV}
-        {Samodzielnie zaprojektowany i dostarczony dashboard do zarz\k{a}dzania sieci\k{a} \l{}adowarek samochod\'ow elektrycznych z monitorowaniem zu\.{z}ycia energii w czasie rzeczywistym przez WebSocket i wizualizacjami \textbf{ChartJS}. Udokumentowany przed implementacj\k{a} i utrzymywany r\'ownolegle z kodem. \textbf{Angular, TypeScript, SCSS, Tailwind}}
-        \resumeSubItem{Platforma automatyzacji test\'ow oprogramowania \l{}adowarek}
-        {Samodzielnie zaprojektowana i dostarczona platforma do tworzenia, projektowania i uruchamiania automatycznych test\'ow oprogramowania \l{}adowarek EV, od interfejsu u\.{z}ytkownika przez API po baz\k{e} danych. \textbf{Angular, Nest, Postgres} (via \textbf{Prisma})}
-        \resumeSubItem{Skrypt Bash do test\'ow wytrzyma\l{}o\'sciowych kabli}{Skrypt \textbf{Bash} steruj\k{a}cy routerem Teltonika RUT955 do w\l{}\k{a}czania i wy\l{}\k{a}czania stycznik\'ow, przesuwaj\k{a}cy kable \l{}adowarki w celu test\'ow wytrzyma\l{}o\'sciowych}
-        \resumeSubItem{Modernizacja oprogramowania konfiguracyjnego}{Strona w \textbf{Angular} zast\k{e}puj\k{a}ca starszy serwis do sk\l{}adania zam\'owie\'n na \l{}adowarki EV}
-\else
-        \resumeSubItem{EV charger grid configuration dashboard}
-        {Solely designed and delivered a real-time configuration dashboard for managing a grid of EV chargers, featuring live energy consumption monitoring via WebSocket and \textbf{ChartJS} visualisations. Documented before implementation and maintained alongside development. \textbf{Angular, TypeScript, SCSS, Tailwind}}
-        \resumeSubItem{Charger software test automation platform}
-        {Solely designed and delivered an end-to-end test automation platform for EV charger software, covering UI, API, and database layers. \textbf{Angular, Nest, Postgres} (via \textbf{Prisma})}
-        \resumeSubItem{Cable durability test script}{\textbf{Bash} script controlling a Teltonika RUT955 router to toggle contactors and move charger cables forward and backward for durability testing}
-        \resumeSubItem{Legacy software modernisation}{\textbf{Angular} application replacing an older system used to place orders for EV chargers}
-\fi
-\resumeSubHeadingListEnd
-
-    %--- Radioactive Rat ---
-    {Radioactive Rat Sp.\ z o.\ o., \bil{Warszawa}{Warsaw}} \\
-    {Junior Full-Stack Developer, \bil{grudzie\'n}{December} 2021 -- \bil{listopad}{November} 2022 [1 \bil{rok}{year}]}
-
-      \resumeSubHeadingListStart
-\ifpolish
-        \resumeSubItem{Serwis crowdfundingowy}
-          {Rozw\'oj i utrzymanie platformy crowdfundingowej --- dostarczanie poprawek i funkcjonalno\'sci na podstawie zg\l{}osze\'n tester\'ow i klient\'ow. G\l{}\'ownie frontend (\textbf{Angular, TypeScript}); dodatkowo bot Twitch w \textbf{Node.js}}
-        \resumeSubItem{Kiosk telemedyczny}
-          {Wdro\.{z}enie zamkni\k{e}tego kiosku Ubuntu dla aplikacji Electron --- konfiguracja systemu, wy\'swietlacza, autostartu, blokady wyj\'scia i nas\l{}uchiwania zdarze\'n. Autorska dokumentacja wdro\.{z}eniowa. \textbf{Bash}, TypeScript}
-        \resumeSubItem{System antycheatowy do gry mobilnej}{Samodzielnie zaprojektowany i dostarczony system antycheatowy: przechwytywanie zdarze\'n na froncie, weryfikacja po stronie serwera, integracja front-back, utrwalanie danych przez GraphQL. \textbf{Nest, TypeScript}}
-\else
-        \resumeSubItem{Crowdfunding platform}
-          {Developed and maintained a crowdfunding platform, shipping bug fixes and features from tester and client feedback. Primarily frontend (\textbf{Angular, TypeScript}); also built a Twitch bot in \textbf{Node.js}}
-        \resumeSubItem{Telemedic kiosk deployment}
-          {Deployed a locked-down Ubuntu kiosk for a telemedic Electron app --- configured OS, display, auto-start, exit prevention, and event listeners. Authored deployment documentation. \textbf{Bash}, TypeScript}
-        \resumeSubItem{Mobile game anti-cheat system}{Solely designed and delivered an anti-cheat system for a mobile game: frontend event capture, server-side verification, front-back integration, and data persistence via GraphQL. \textbf{Nest, TypeScript}}
-\fi
-\resumeSubHeadingListEnd
-
-%-----------VOLUNTEER-----------------
-\section{\bil{Wolontariat}{Volunteer Work}}
-  \textbf{\bil{Studenckie stowarzyszenie tw\'orc\'ow gier POLYGON}{POLYGON Student Association for Game Developers}} \\
-  \bil{Wiceprezes, stycze\'n}{Vice President, January} 2022 -- \bil{pa\'zdziernik}{October} 2022 \\
-  \bil{Prezes, pa\'zdziernik}{President, October} 2022 -- \bil{listopad}{November} 2024 \\
-\ifpolish
-    Zarz\k{a}dzanie najwi\k{e}kszym w Polsce studenckim stowarzyszeniem tw\'orc\'ow gier, podzia\l{} zada\'n, organizacja wyk\l{}ad\'ow,
-    projekt\'ow semestralnych, wnioskowanie o dofinansowania z uczelni
-\else
-    Managed the largest student game-development association in Poland, distributing tasks, organising lectures,
-    semester projects, and applying for university funding
-\fi
-
-  \textbf{\bil{Grupa Teatralna Politechniki Warszawskiej}{Warsaw University of Technology Theatre Group}} \\
-  \bil{Aktor, listopad}{Actor, November} 2024 -- \bil{obecnie}{present} \\
-\ifpolish
-    Doskonalenie umiej\k{e}tno\'sci prezentacyjnych, praca zespo\l{}owa i wyst\k{e}py pod presj\k{a} publiczno\'sci
-\else
-    Developing presentation skills, teamwork, and performing under audience pressure
-\fi
-
-%--------SKILLS------------
-\section{\bil{Umiej\k{e}tno\'sci}{Skills}}
-	\resumeSubHeadingListStart
-	\resumeSubItem{\bil{J\k{e}zyki programowania}{Programming Languages}}{\textbf{TypeScript}, JavaScript, C++, C, C\#}
-    \resumeSubItem{\bil{J\k{e}zyki skryptowe}{Scripting Languages}}{Bash, Python, SQL}
-    \resumeSubItem{\bil{Frameworki i biblioteki}{Frameworks \& Libraries}}{\textbf{React}, Angular, FastAPI, Nest, Tailwind, Electron, Ionic}
-	\resumeSubItem{\bil{Narz\k{e}dzia}{Tools}}{\textbf{Git}, GitHub, GitLab, Docker, Linux, Node.js, ChartJS, \LaTeX}
-    \resumeSubItem{\bil{Kompetencje mi\k{e}kkie}{Soft Skills}}{\bil{Przyw\'odztwo, zarz\k{a}dzanie czasem, praca zespo\l{}owa, samodzielno\'s\'c, inicjatywa}{Leadership, Time Management, Teamwork, Self-directed, Initiative}}
-    \resumeSubItem{\bil{J\k{e}zyki}{Languages}}{\bil{Polski --- ojczysty, Angielski --- C2}{Polish --- native, English --- C2}}
-\resumeSubHeadingListEnd
-
-%-----------PROJECTS-----------------
-\section{\bil{Projekty w\l{}asne}{Side Projects}}
-\resumeSubHeadingListStart
-\ifpolish
-\resumeSubItem{Tryb skupienia telefonu}{Narz\k{e}dzie ADB i Magisk oparte na lokalizacji GPS, kt\'ore automatycznie blokuje niepotrzebne aplikacje w promieniu 500\,m od domu --- formu\l{}a Haversine, histereza, tryb awaryjny, trwa\l{}o\'s\'c stanu. \textbf{Bash}, Android ADB. \href{https://github.com/kuhyx/testsAndMisc/tree/main/phone_focus_mode}{LINK}}
-\resumeSubItem{Aplikacja \l{}\k{a}cz\k{a}ca ludzi z mediatorami}{Stworzona w 48\,h podczas hackathonu prawniczego. Aplikacja mobilna pozwalaj\k{a}ca opisa\'c spraw\k{e}, wyliczy\'c koszty i czas oraz zaproponowa\'c mediatora. \textbf{Angular, Python, Flask}. \href{https://github.com/kuhyx/ARAI}{LINK}}
-\resumeSubItem{Skrypty automatyzuj\k{a}ce Linux}{Repozytorium skrypt\'ow do automatyzacji pracy w Linuksie i zwi\k{e}kszania produktywno\'sci --- CI, linting, pre-commit hooks. \textbf{Bash, Python}. \href{https://github.com/kuhyx/testsAndMisc}{LINK}}
-\else
-\resumeSubItem{Phone Focus Mode}{GPS-based ADB \& Magisk tool that automatically disables non-whitelisted apps within 500\,m of home --- Haversine formula, hysteresis, fail-safe, state persistence. \textbf{Bash}, Android ADB. \href{https://github.com/kuhyx/testsAndMisc/tree/main/phone_focus_mode}{LINK}}
-\resumeSubItem{Legal hackathon mediator app}{Built in 48 hours at a legal hackathon. Mobile-friendly app to describe a lawsuit, estimate cost and duration, and propose a mediator. \textbf{Angular, Python, Flask}. \href{https://github.com/kuhyx/ARAI}{LINK}}
-\resumeSubItem{Linux automation scripts}{Repository of productivity and system-administration scripts with CI, linting, and pre-commit hooks. \textbf{Bash, Python}. \href{https://github.com/kuhyx/testsAndMisc}{LINK}}
-\fi
-\resumeSubHeadingListEnd
-
+TEMPLATE_TAIL = r"""
 \vfill
 {\footnotesize \bil{Wyra\.{z}am zgod\k{e} na przetwarzanie moich danych osobowych na potrzeby rekrutacji na stanowisko, na kt\'ore aplikuj\k{e}.}{I consent to the processing of my personal data for recruitment purposes.}}
 
 \end{document}
 """
 
+# Characters that must be escaped for LaTeX. Backslashes never appear in the
+# clean UTF-8 source, so they are not handled here. Polish letters pass through
+# unchanged because the document loads inputenc utf8 + polski.
+_LATEX_SPECIALS = {
+    "&": r"\&",
+    "%": r"\%",
+    "$": r"\$",
+    "#": r"\#",
+    "_": r"\_",
+    "{": r"\{",
+    "}": r"\}",
+    "~": r"\textasciitilde{}",
+    "^": r"\textasciicircum{}",
+}
+
+_BOLD_RE = re.compile(r"\*\*(.+?)\*\*")
+
+
+def latex_escape(text: str) -> str:
+    """Escape LaTeX-special characters in plain UTF-8 text.
+
+    Parameters:
+        text: Source text with no LaTeX markup.
+
+    Returns:
+        The text with special characters escaped so it is safe in LaTeX.
+    """
+    return "".join(_LATEX_SPECIALS.get(char, char) for char in text)
+
+
+def render_markup(text: str) -> str:
+    """Render the lightweight cv.json markup into LaTeX.
+
+    Supports ``**bold**`` emphasis. The text is LaTeX-escaped first, then the
+    bold spans are converted to ``\\textbf{...}`` (the ``*`` markers survive
+    escaping because ``*`` is not a LaTeX-special character).
+
+    Parameters:
+        text: A cv.json string that may contain ``**bold**`` spans.
+
+    Returns:
+        LaTeX-ready markup.
+    """
+    return _BOLD_RE.sub(r"\\textbf{\1}", latex_escape(text))
+
+
+def bil(polish: str, english: str) -> str:
+    """Wrap a Polish/English pair in the ``\\bil`` toggle macro."""
+    return f"\\bil{{{polish}}}{{{english}}}"
+
+
+def compute_duration(start: str, end: str | None) -> tuple[int, int]:
+    """Compute the whole-month duration between two ``YYYY-MM`` dates.
+
+    Mirrors the website's ``computeDuration`` (intentional duplication so the
+    PDF and the site agree). A ``None`` end means "now".
+
+    Parameters:
+        start: Start month, ``YYYY-MM``.
+        end: End month ``YYYY-MM``, or ``None`` for the current month.
+
+    Returns:
+        A ``(years, months)`` tuple; a future start clamps to ``(0, 0)``.
+    """
+    import datetime
+
+    start_year, start_month = (int(part) for part in start.split("-"))
+    if end is None:
+        today = datetime.date.today()
+        end_year, end_month = today.year, today.month
+    else:
+        end_year, end_month = (int(part) for part in end.split("-"))
+
+    total = (end_year - start_year) * 12 + (end_month - start_month)
+    total = max(total, 0)
+    return total // 12, total % 12
+
+
+def _polish_years(years: int) -> str:
+    """Polish pluralisation for a count of years."""
+    if years == 1:
+        return "rok"
+    if 2 <= years <= 4:
+        return "lata"
+    return "lat"
+
+
+def _polish_months(months: int) -> str:
+    """Polish pluralisation for a count of months."""
+    if months == 1:
+        return "miesiąc"
+    if 2 <= months <= 4:
+        return "miesiące"
+    return "miesięcy"
+
+
+def format_duration(years: int, months: int, *, polish: bool) -> str:
+    """Render a duration as human text in Polish or English.
+
+    Parameters:
+        years: Whole years.
+        months: Remaining months.
+        polish: Render Polish when true, English when false.
+
+    Returns:
+        Text such as ``2 years and 1 month`` / ``2 lata i 1 miesiąc``.
+    """
+    parts: list[str] = []
+    if polish:
+        if years > 0:
+            parts.append(f"{years} {_polish_years(years)}")
+        if months > 0:
+            parts.append(f"{months} {_polish_months(months)}")
+        joiner = " i "
+        empty = "mniej niż miesiąc"
+    else:
+        if years > 0:
+            parts.append(f"{years} year{'s' if years > 1 else ''}")
+        if months > 0:
+            parts.append(f"{months} month{'s' if months > 1 else ''}")
+        joiner = " and "
+        empty = "less than a month"
+    return joiner.join(parts) if parts else empty
+
+
+def _render_summary(data: dict[str, Any]) -> str:
+    """Render the Summary section."""
+    summary = data["summary"]
+    body = bil(latex_escape(summary["pl"]), latex_escape(summary["en"]))
+    return f"\n%----------SUMMARY-----------------\n\\section{{{bil('Podsumowanie', 'Summary')}}}\n{body}\n"
+
+
+def _render_education(data: dict[str, Any]) -> str:
+    """Render the Education section."""
+    lines = [
+        "\n%-----------EDUCATION-----------------",
+        f"\\section{{{bil('Edukacja', 'Education')}}}\n",
+    ]
+    for school in data["education"]:
+        title = bil(
+            latex_escape(school["institutionPl"]),
+            latex_escape(school["institutionEn"]),
+        )
+        lines.append(f"      \\textbf{{{title}}} \\\\")
+        lines.append("      \\resumeSubHeadingListStart")
+        for entry in school["entries"]:
+            degree = bil(
+                latex_escape(entry["degreePl"]),
+                latex_escape(entry["degreeEn"]),
+            )
+            detail = bil(
+                latex_escape(entry["detailPl"]),
+                latex_escape(entry["detailEn"]),
+            )
+            lines.append(f"        \\resumeSubItem{{{degree}}} {{{detail}}}")
+        lines.append("      \\resumeSubHeadingListEnd")
+    return "\n".join(lines) + "\n"
+
+
+def _render_experience(data: dict[str, Any]) -> str:
+    """Render the Professional Experience section (with live durations)."""
+    lines = [
+        "\n%-----------EXPERIENCE-----------------",
+        f"\\section{{{bil('Doświadczenie zawodowe', 'Professional Experience')}}}\n",
+    ]
+    for job in data["experience"]:
+        location = bil(latex_escape(job["locationPl"]), latex_escape(job["locationEn"]))
+        role = bil(latex_escape(job["rolePl"]), latex_escape(job["roleEn"]))
+        start_label = bil(job["startLabelPl"], job["startLabelEn"])
+        end_label = bil(job["endLabelPl"], job["endLabelEn"])
+        # Finished jobs may pin a fixed duration label; ongoing jobs compute it
+        # live so it keeps growing without editing the data.
+        if job.get("durationPl") and job.get("durationEn"):
+            duration = bil(job["durationPl"], job["durationEn"])
+        else:
+            years, months = compute_duration(job["start"], job.get("end"))
+            duration = bil(
+                format_duration(years, months, polish=True),
+                format_duration(years, months, polish=False),
+            )
+        lines.append(f"    {{{latex_escape(job['company'])}, {location}}} \\\\")
+        lines.append(f"    {{{role}, {start_label} -- {end_label} [{duration}]}}\n")
+        lines.append("      \\resumeSubHeadingListStart")
+        for item in job["items"]:
+            title = bil(latex_escape(item["titlePl"]), latex_escape(item["titleEn"]))
+            desc = bil(render_markup(item["descPl"]), render_markup(item["descEn"]))
+            lines.append(f"        \\resumeSubItem{{{title}}}{{{desc}}}")
+        lines.append("\\resumeSubHeadingListEnd\n")
+    return "\n".join(lines)
+
+
+def _render_volunteer(data: dict[str, Any]) -> str:
+    """Render the Volunteer Work section."""
+    lines = [
+        "\n%-----------VOLUNTEER-----------------",
+        f"\\section{{{bil('Wolontariat', 'Volunteer Work')}}}",
+    ]
+    for org in data["volunteer"]:
+        name = bil(latex_escape(org["orgPl"]), latex_escape(org["orgEn"]))
+        lines.append(f"  \\textbf{{{name}}} \\\\")
+        for role_pl, role_en in zip(org["rolesPl"], org["rolesEn"]):
+            lines.append(f"  {bil(latex_escape(role_pl), latex_escape(role_en))} \\\\")
+        lines.append(
+            f"  {bil(latex_escape(org['descPl']), latex_escape(org['descEn']))}\n"
+        )
+    return "\n".join(lines)
+
+
+def _render_skills(data: dict[str, Any]) -> str:
+    """Render the Skills section."""
+    lines = [
+        "\n%--------SKILLS------------",
+        f"\\section{{{bil('Umiejętności', 'Skills')}}}",
+        "\t\\resumeSubHeadingListStart",
+    ]
+    for skill in data["skills"]:
+        label = bil(latex_escape(skill["labelPl"]), latex_escape(skill["labelEn"]))
+        value = bil(render_markup(skill["valuePl"]), render_markup(skill["valueEn"]))
+        lines.append(f"\t\\resumeSubItem{{{label}}}{{{value}}}")
+    lines.append("\\resumeSubHeadingListEnd")
+    return "\n".join(lines) + "\n"
+
+
+def _render_side_projects(data: dict[str, Any]) -> str:
+    """Render the Side Projects section (with repository links)."""
+    lines = [
+        "\n%-----------PROJECTS-----------------",
+        f"\\section{{{bil('Projekty własne', 'Side Projects')}}}",
+        "\\resumeSubHeadingListStart",
+    ]
+    for project in data["sideProjects"]:
+        title = bil(latex_escape(project["titlePl"]), latex_escape(project["titleEn"]))
+        link = f" \\href{{{project['url']}}}{{LINK}}"
+        desc = bil(
+            render_markup(project["descPl"]) + link,
+            render_markup(project["descEn"]) + link,
+        )
+        lines.append(f"\\resumeSubItem{{{title}}}{{{desc}}}")
+    lines.append("\\resumeSubHeadingListEnd")
+    return "\n".join(lines) + "\n"
+
+
+def build_content(data: dict[str, Any]) -> str:
+    """Assemble the full bilingual LaTeX document from cv.json data."""
+    return (
+        TEMPLATE_HEAD
+        + _render_summary(data)
+        + _render_education(data)
+        + _render_experience(data)
+        + _render_volunteer(data)
+        + _render_skills(data)
+        + _render_side_projects(data)
+        + TEMPLATE_TAIL
+    )
+
+
+def load_cv(here: pathlib.Path) -> dict[str, Any]:
+    """Load cv.json from the given directory."""
+    return json.loads((here / "cv.json").read_text(encoding="utf-8"))
+
+
 if __name__ == "__main__":
-    import pathlib
-    import subprocess
     import shutil
+    import subprocess
     import sys
 
     here = pathlib.Path(__file__).parent
-    tex = CONTENT.lstrip()
+    tex = build_content(load_cv(here)).lstrip()
 
-    # English build
+    # English build (default toggle)
     en_tex = here / "cv.tex"
     en_tex.write_text(tex, encoding="utf-8")
     print(f"Wrote {len(tex)} bytes to {en_tex}")
@@ -278,24 +388,30 @@ if __name__ == "__main__":
         print("pdflatex not found — skipping compilation", file=sys.stderr)
         sys.exit(0)
 
-    for lang, name, toggle in [("English", "cv-en", False), ("Polish", "cv-pl", True)]:
+    for lang, name, toggle in [
+        ("English", "cv-en", False),
+        ("Polish", "cv-pl", True),
+    ]:
         src = tex
         if toggle:
             src = src.replace("% \\polishtrue", "\\polishtrue", 1)
         tmp_tex = here / f"{name}.tex"
         tmp_tex.write_text(src, encoding="utf-8")
-        # Two passes for correct cross-references
+        # Two passes for correct cross-references.
         for _ in range(2):
-            r = subprocess.run(
+            subprocess.run(
                 ["pdflatex", "-interaction=nonstopmode", f"{name}.tex"],
-                cwd=here, capture_output=True, text=True,
+                cwd=here,
+                capture_output=True,
+                text=True,
+                check=False,
             )
         pdf = here / f"{name}.pdf"
         if pdf.exists():
             print(f"{lang}: {pdf} ({pdf.stat().st_size:,} bytes)")
         else:
             print(f"{lang}: FAILED — check {name}.log", file=sys.stderr)
-        # Clean up auxiliary files
+        # Clean up auxiliary files.
         for ext in (".aux", ".log", ".out", ".fls", ".fdb_latexmk", ".xdv"):
             (here / f"{name}{ext}").unlink(missing_ok=True)
         tmp_tex.unlink(missing_ok=True)
