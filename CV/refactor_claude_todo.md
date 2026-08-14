@@ -17,7 +17,7 @@ churn, not size alone — refactoring pays where code is read and changed often
 
 ## Scope in this repo
 
-- **3 files** currently exceed 250 lines (of 10 eligible files).
+- **3 files** currently exceed 250 lines (of 11 eligible files).
 - **1,243 lines** sit in violation; longest file is **548 lines**.
 
 Exempt (do NOT split these):
