@@ -1,0 +1,187 @@
+\documentclass[letterpaper,10.8pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{polski}
+\usepackage[utf8]{inputenc}
+
+% Auto-calculate AI Clearing duration from June 2024
+\newcount\aiyears
+\newcount\aimonths
+\aiyears=\year \advance\aiyears by -2024
+\aimonths=\month \advance\aimonths by -6
+\ifnum\aimonths<0
+  \advance\aimonths by 12
+  \advance\aiyears by -1
+\fi
+\newcommand{\aiclearingduration}{%
+  \ifnum\aiyears>0
+    \the\aiyears\space\ifnum\aiyears=1 rok\else\ifnum\aiyears<5 lata\else lat\fi\fi
+  \fi
+  \ifnum\aimonths>0
+    \ifnum\aiyears>0 { i }\fi
+    \the\aimonths\space\ifnum\aimonths=1 miesi\k{a}c\else\ifnum\aimonths<5 miesi\k{a}ce\else miesi\k{e}cy\fi\fi
+  \fi
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.375in}
+\addtolength{\evensidemargin}{-0.375in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1in}
+
+\urlstyle{rm}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-3pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Custom commands
+\newcommand{\resumeItem}[2]{
+  \item\small{
+    \textbf{#1}{: #2 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubItem}[2]{\resumeItem{#1}{#2}\vspace{-4pt}}
+
+\renewcommand{\labelitemii}{$\circ$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+
+\begin{document}
+
+%----------HEADING-----------------
+\begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+  \textbf{{\LARGE mgr in\.{z}. Krzysztof Rudnicki}} & E-mail: \href{mailto:krzysztofrudnicki0@protonmail.com}{krzysztofrudnicki0@protonmail.com}\\
+  \href{https://www.linkedin.com/in/kuchy}{linkedin.com/in/kuchy} & Tel.: +48 516 501 330 \\
+  \href{https://github.com/kuhyx}{github.com/kuhyx} \\
+\end{tabular*}
+
+%----------SUMMARY-----------------
+\section{Podsumowanie}
+In\.{z}ynier full-stack (4+ lata komercyjnie, React/TypeScript/Python), kt\'ory zbudowa\l{}
+interfejs czatu i warstw\k{e} integracji dla produkcyjnego asystenta AI --- \l{}\k{a}cz\k{a}c
+frontend w React z backendem LLM zespo\l{}u oraz jednym punktem API ElevenLabs. Codzienny,
+intensywny u\.{z}ytkownik agentowych narz\k{e}dzi programistycznych (Claude Code) w realnej pracy
+in\.{z}ynierskiej.
+
+%-----------EDUCATION-----------------
+\section{Edukacja}
+
+      \textbf{Politechnika Warszawska} \\
+      \resumeSubHeadingListStart
+        \resumeSubItem{Tytu\l{} in\.{z}yniera} {Informatyka, 2019--2023}
+        \resumeSubItem{Tytu\l{} magistra} {Informatyka, 2023--2026, ocena na dyplomie: 5.0/5.0}
+      \resumeSubHeadingListEnd
+
+%-----------EXPERIENCE-----------------
+\section{Do\'swiadczenie zawodowe}
+
+    %--- AI Clearing ---
+    {AI Clearing, Warszawa} \\
+    {Full-Stack Engineer, czerwiec 2024 -- obecnie [\aiclearingduration]}
+
+      \resumeSubHeadingListStart
+        \resumeSubItem{Interfejs czatu asystenta AI}
+        {Zbudowa\l{}em interfejs czatu (\textbf{React}) dla g\l{}osowego asystenta AI, przekazuj\k{a}c
+        dane projektowe do/z backendu LLM zespo\l{}u i integruj\k{a}c jeden punkt API
+        \textbf{ElevenLabs} do odpowiedzi g\l{}osowych. Logika LLM i manipulacja map\k{a} by\l{}y w
+        gestii zespo\l{}u AI. \textbf{React, TypeScript, FastAPI, Python, SQL}}
+        \resumeSubItem{Platforma do przesy\l{}ania du\.{z}ej liczby plik\'ow}
+        {Samodzielnie zaprojektowane i dostarczone rozwi\k{a}zanie full-stack obs\l{}uguj\k{a}ce
+        20\,000--100\,000 plik\'ow w jednej partii, u\.{z}ywane codziennie przez klient\'ow i
+        podwykonawc\'ow, zast\k{e}puj\k{a}ce r\k{e}czny proces i znacz\k{a}co przyspieszaj\k{a}ce
+        wewn\k{e}trzne obiegi pracy. \textbf{React, TypeScript, FastAPI, Python, SQL}}
+        \resumeSubItem{Rozw\'oj i utrzymanie platformy}
+        {Dostarczonych ponad 290 merge request\'ow w repozytoriach frontend i backend,
+        obejmuj\k{a}cych ponad 1\,000 plik\'ow. G\l{}\'owne obszary: konfiguracja danych,
+        narz\k{e}dzia kontroli jako\'sci, wizualizacje map i internacjonalizacja w 10 j\k{e}zykach.
+        \textbf{React, TypeScript, FastAPI, Python}}
+      \resumeSubHeadingListEnd
+
+    %--- Delta Electronics ---
+    {Delta Electronics Sp.\ z o.\ o., Warszawa} \\
+    {Frontend Developer, listopad 2022 -- lipiec 2024 [1.5 roku]}
+
+      \resumeSubHeadingListStart
+        \resumeSubItem{Dashboard konfiguracji sieci \l{}adowarek EV}
+        {Samodzielnie zaprojektowany i dostarczony dashboard do zarz\k{a}dzania sieci\k{a}
+        \l{}adowarek samochod\'ow elektrycznych z monitorowaniem zu\.{z}ycia energii w czasie
+        rzeczywistym przez WebSocket i wizualizacjami \textbf{ChartJS}. Udokumentowany przed
+        implementacj\k{a} i utrzymywany r\'ownolegle z kodem. \textbf{Angular, TypeScript, SCSS, Tailwind}}
+        \resumeSubItem{Platforma automatyzacji test\'ow oprogramowania \l{}adowarek}
+        {Samodzielnie zaprojektowana i dostarczona platforma do tworzenia, projektowania i
+        uruchamiania automatycznych test\'ow oprogramowania \l{}adowarek EV, od interfejsu
+        u\.{z}ytkownika przez API po baz\k{e} danych. \textbf{Angular, Nest, Postgres} (via \textbf{Prisma})}
+        \resumeSubItem{Skrypt Bash do test\'ow wytrzyma\l{}o\'sciowych kabli}{Skrypt \textbf{Bash}
+        steruj\k{a}cy routerem Teltonika RUT955 do w\l{}\k{a}czania i wy\l{}\k{a}czania
+        stycznik\'ow, przesuwaj\k{a}cy kable \l{}adowarki w celu test\'ow wytrzyma\l{}o\'sciowych}
+        \resumeSubItem{Modernizacja oprogramowania konfiguracyjnego}{Strona w \textbf{Angular}
+        zast\k{e}puj\k{a}ca starszy serwis do sk\l{}adania zam\'owie\'n na \l{}adowarki EV}
+      \resumeSubHeadingListEnd
+
+    %--- Radioactive Rat ---
+    {Radioactive Rat Sp.\ z o.\ o., Warszawa} \\
+    {Junior Full-Stack Developer, grudzie\'n 2021 -- listopad 2022 [1 rok]}
+
+      \resumeSubHeadingListStart
+        \resumeSubItem{Kluczowe projekty}
+          {Platforma crowdfundingowa (\textbf{Angular, TypeScript}) wraz z botem Twitch w
+          \textbf{Node.js}; wdro\.{z}enie zamkni\k{e}tego kiosku Ubuntu dla aplikacji telemedycznej
+          w Electron (\textbf{Bash}); system antycheatowy do gry mobilnej z weryfikacj\k{a} po
+          stronie serwera (\textbf{Nest, TypeScript, GraphQL})}
+      \resumeSubHeadingListEnd
+
+%--------SKILLS------------
+\section{Umiej\k{e}tno\'sci}
+	\resumeSubHeadingListStart
+	\resumeSubItem{J\k{e}zyki programowania}{\textbf{TypeScript}, JavaScript, Python}
+    \resumeSubItem{AI / LLM}{Integracja interfejsu czatu z backendem LLM, API g\l{}osowe
+    ElevenLabs; codzienny agentowy Claude Code w pracy i prywatnie (124+ sesji samych projekt\'ow
+    prywatnych); wewn\k{e}trzna prezentacja o niezawodno\'sci agent\'ow AI}
+    \resumeSubItem{Frameworki i biblioteki}{\textbf{React}, Angular, FastAPI, Nest, Tailwind, Electron, Ionic}
+	\resumeSubItem{Narz\k{e}dzia}{\textbf{Git}, GitHub, GitLab, Docker, Linux, Node.js, ChartJS, \LaTeX}
+    \resumeSubItem{J\k{e}zyki}{Polski --- ojczysty, Angielski --- C2}
+\resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------------
+\section{Projekty w\l{}asne}
+\resumeSubHeadingListStart
+\resumeSubItem{gatelock --- wsp\'olna biblioteka automatyzacji}{Wydzieli\l{}em wsp\'oln\k{a}
+blokad\k{e} pe\l{}noekranow\k{a} i modu\l{} integralno\'sci log\'ow podpisywanych HMAC z trzech
+niezale\.{z}nych prywatnych narz\k{e}dzi automatyzacji po zauwa\.{z}eniu zduplikowanej logiki ---
+teraz to jedna wersjonowana zale\.{z}no\'s\'c zamiast trzech kopii. \textbf{Python}. \href{https://github.com/kuhyx/gatelock}{LINK}}
+\resumeSubItem{Tryb skupienia telefonu}{Narz\k{e}dzie ADB i Magisk oparte na lokalizacji GPS, kt\'ore
+automatycznie blokuje niepotrzebne aplikacje w promieniu 500\,m od domu --- formu\l{}a Haversine,
+histereza, tryb awaryjny, trwa\l{}o\'s\'c stanu. \textbf{Bash}, Android ADB. \href{https://github.com/kuhyx/testsAndMisc/tree/main/phone_focus_mode}{LINK}}
+\resumeSubHeadingListEnd
+
+\vfill
+{\footnotesize Wyra\.{z}am zgod\k{e} na przetwarzanie moich danych osobowych na potrzeby rekrutacji na stanowisko, na kt\'ore aplikuj\k{e}.}
+
+\end{document}

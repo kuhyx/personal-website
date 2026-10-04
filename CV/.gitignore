@@ -299,3 +299,8 @@ TSWLatexianTemp*
 # option is specified. Footnotes are the stored in a file with suffix Notes.bib.
 # Uncomment the next line to have this generated file ignored.
 #*Notes.bib
+# local tool state + personal statements (contain PESEL/address) -- never commit
+.hippo/
+ai_clearing_parp/pl/gen_oswiadczenie.py
+ai_clearing_parp/pl/oswiadczenie_zleceniobiorcy*
+generic/oświadczenie*
