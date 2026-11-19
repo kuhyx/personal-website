@@ -6,3 +6,4 @@
 - lint: `shellcheck scripts/*.sh`
 - coverage: n/a: no automated tests yet
 - coverage-gaps: n/a: no automated tests yet
+- deploy: none (CV documents: PDFs built locally and sent by hand; nothing installed or hosted)
