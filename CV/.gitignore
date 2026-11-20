@@ -304,3 +304,6 @@ TSWLatexianTemp*
 ai_clearing_parp/pl/gen_oswiadczenie.py
 ai_clearing_parp/pl/oswiadczenie_zleceniobiorcy*
 generic/oświadczenie*
+
+# python bytecode
+__pycache__/

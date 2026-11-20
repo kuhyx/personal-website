@@ -176,6 +176,7 @@ def load_cv(here: pathlib.Path) -> dict[str, Any]:
 
 
 if __name__ == "__main__":
+    import os
     import shutil
     import subprocess
     import sys
@@ -191,6 +192,9 @@ if __name__ == "__main__":
     if not shutil.which("pdflatex"):
         print("pdflatex not found — skipping compilation", file=sys.stderr)
         sys.exit(0)
+
+    # kuhy-credit.sty (the logo) is vendored in ../kuhy-credit, outside TeX's tree.
+    env = {**os.environ, "TEXINPUTS": f"{here.parent / 'kuhy-credit'}//:"}
 
     for lang, name, toggle in [
         ("English", "cv-en", False),
@@ -209,6 +213,7 @@ if __name__ == "__main__":
                 capture_output=True,
                 text=True,
                 check=False,
+                env=env,
             )
         pdf = here / f"{name}.pdf"
         if pdf.exists():

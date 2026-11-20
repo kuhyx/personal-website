@@ -8,6 +8,7 @@
 \usepackage{verbatim}
 \usepackage{enumitem}
 \usepackage{hyperref}
+\usepackage{kuhy-credit}
 \usepackage{fancyhdr}
 \usepackage{polski}
 \usepackage[utf8]{inputenc}
@@ -26,6 +27,11 @@
 \fancyfoot{}
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0pt}
+
+% kuhy logo (linked to the site) in every page's bottom-right margin; the
+% package is vendored by scripts/sync_kuhy_credit.sh.
+\setlength{\kuhycreditsize}{8mm}
+\kuhycreditcorner[4mm]
 
 % Adjust margins
 \addtolength{\oddsidemargin}{-0.375in}
@@ -98,7 +104,7 @@
 \section{\bil{Doświadczenie zawodowe}{Professional Experience}}
 
     {AI Clearing, \bil{Warszawa}{Warsaw}} \\
-    {\bil{Full-Stack Engineer}{Full-Stack Engineer}, \bil{czerwiec 2024}{June 2024} -- \bil{obecnie}{present} [\bil{2 lata i 1 miesiąc}{2 years and 1 month}]}
+    {\bil{Full-Stack Engineer}{Full-Stack Engineer}, \bil{czerwiec 2024}{June 2024} -- \bil{obecnie}{present} [\bil{2 lata i 5 miesięcy}{2 years and 5 months}]}
 
       \resumeSubHeadingListStart
         \resumeSubItem{\bil{Platforma do przesyłania dużej liczby plików}{Large-scale file upload platform}}{\bil{Samodzielnie zaprojektowane i dostarczone rozwiązanie full-stack obsługujące 20,000–100,000 plików w jednej partii, używane codziennie przez klientów i podwykonawców, zastępujące ręczny proces i znacząco przyspieszające wewnętrzne obiegi pracy. \textbf{React, TypeScript, FastAPI, Python, SQL}}{Solely designed and delivered a full-stack file upload platform handling 20,000–100,000 files per batch, used daily by clients and contractors, replacing a manual process and significantly accelerating internal workflows. \textbf{React, TypeScript, FastAPI, Python, SQL}}}
