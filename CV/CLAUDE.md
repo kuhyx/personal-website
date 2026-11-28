@@ -3,7 +3,7 @@
 - run: `scripts/build_pdfs.sh` (builds every CV PDF with the vendored kuhy logo package)
 - test: `scripts/check_logo.sh && scripts/sync_kuhy_credit.sh --check`
 - test-changed: `scripts/check_logo.sh && scripts/sync_kuhy_credit.sh --check`
-- lint: `shellcheck scripts/*.sh`
+- lint: n/a: dropped (kuhy, 2026-11-27)
 - coverage: n/a: no automated tests yet
 - coverage-gaps: n/a: no automated tests yet
 - deploy: none (CV documents: PDFs built locally and sent by hand; nothing installed or hosted)
