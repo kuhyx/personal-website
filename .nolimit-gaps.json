@@ -1,0 +1,10 @@
+{
+  "format": "lcov",
+  "total": {
+    "files": 0,
+    "missed_lines": 0,
+    "missed_branches": 0
+  },
+  "shown": 0,
+  "files": []
+}

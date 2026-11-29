@@ -15,6 +15,7 @@ export default getViteConfig({
       include: ["src/**/*.ts"],
       // data/** and content/** are static content; test/** is harness.
       exclude: ["src/data/**", "src/content/**", "src/test/**", "src/**/*.d.ts"],
+      reporter: ["text", "clover", "lcov"],
     },
   },
 });
