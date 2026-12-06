@@ -1,0 +1,13 @@
+lang: en
+names:
+  CV: My CV lists my jobs and skills.
+terms:
+  editor:
+    means: The editor lets me write a post in the browser.
+  slug:
+    forms: [slug, slugs]
+    means: A slug names a post in its link.
+  cookie:
+    means: A cookie keeps a small key in the browser for the site.
+  hash:
+    means: A hash turns data into a short, fixed code.

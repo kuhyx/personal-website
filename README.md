@@ -1,168 +1,217 @@
-# personal-website
+# This repo holds my own web site
 
-My personal site — a projects showcase and CV — served at
-[kuhy.duckdns.org](https://kuhy.duckdns.org/).
+My site shows my code work and my CV.
+[`kuhy.duckdns.org`](https://kuhy.duckdns.org/) serves it.
 
-Minimalistic, responsive, no build-time secrets. The projects section is fetched
-live from the GitHub REST API; the CV is rendered from `src/data/cv.json` (the
-same file that renders my LaTeX CV), with per-job durations computed in the
-browser. Blog posts are markdown on disk, prerendered to static HTML at build
-time so each one has its own title and link preview.
+The site keeps a small, clean look, and it fits each screen size.
+Its build needs no keys.
+The site pulls the list of my code work live from the `GitHub REST API`.
+It draws the CV from `src/data/cv.json`.
+That same file draws my `LaTeX` CV.
+The browser works out how long I held each job.
+Each blog post keeps its text on disk in `markdown`.
+The build turns each post into a fixed `HTML` page.
+So each post has its own name and its own link card.
 
-## Stack
+## These tools build the site
 
-- Astro 7 (static output, no UI framework) + TypeScript (strict); live parts
-  are `<script>` modules in `src/lib/`
-- Content collection + remark-gfm, lowlight for code fences
-- `@kuhyx/web-ui` `tokens.css`
-- ESLint 10 flat config, `typescript-eslint` strict + stylistic (type-aware),
-  `eslint-plugin-astro`; `astro check` for `.astro` files
-- Vitest (jsdom, Astro Container API), 100% coverage enforced on `src/**/*.ts`
-- Package manager: pnpm
+- `Astro 7` builds a fixed site, with no `UI` frame.
+- `TypeScript` (`strict`) checks the types in the code.
+- `<script>` files in `src/lib/` hold the live parts.
+- A `content collection` plus `remark-gfm` read the posts.
+- `lowlight` marks up the code blocks.
+- `@kuhyx/web-ui` gives the site `tokens.css`.
+- `ESLint 10` checks the code with a `flat config`.
+- That check runs `typescript-eslint` `strict` and `stylistic` (`type-aware`).
+- It runs `eslint-plugin-astro` too.
+- `astro check` checks the `.astro` files.
+- `Vitest` runs the tests (`jsdom`, `Astro Container API`).
+- The tests must reach 100% coverage on `src/**/*.ts`.
+- `pnpm` sets up the code from the web.
 
-## Commands
+## These lines run the main jobs
 
 ```bash
 pnpm install
-pnpm dev        # local dev server
-pnpm lint       # blog lint, astro sync, tsc --noEmit, eslint src, astro check
-pnpm test       # vitest run
-pnpm coverage   # vitest run --coverage (100% thresholds)
-pnpm build      # blog lint, astro check, astro build -> dist/
+pnpm dev        # this command starts a local `dev` server
+pnpm lint       # this command runs the steps `blog lint`, `astro sync`, `tsc --noEmit`, `eslint src`, and `astro check`
+pnpm test       # this command runs the tests with `vitest run`
+pnpm coverage   # this command runs `vitest run --coverage`, and each bar sits at `100%`
+pnpm build      # this command runs `blog lint`, `astro check`, and `astro build`, and writes `dist/`
 ```
 
-`pnpm preview` serves `dist/`, but only Caddy's config answers a missing path
-with `404.html` and a real 404 status.
+`pnpm preview` serves `dist/`.
+But just the `Caddy` config treats a lost path the right way.
+It sends back `404.html` with a real 404 code.
 
-## Writing a post
+## You write a post like this
 
-One directory per post under `src/content/blog/`. The **directory name is the
-slug** — `src/content/blog/why-i-built-todo/` is served at `/blog/why-i-built-todo`.
+Each post gets one folder in `src/content/blog/`.
+**The folder name sets the slug.**
+So the site serves `src/content/blog/why-i-built-todo/` at `/blog/why-i-built-todo`.
 
 ```
 src/content/blog/why-i-built-todo/
   DOCS-index.md     <- the post
-  screenshot.png    <- images, referenced as ./screenshot.png
+  screenshot.png    <- an image that the post links as ./screenshot.png
 ```
 
-The `DOCS-` prefix is load-bearing: `scripts/check_md_naming.sh` (and the
-`md-naming` CI workflow, which scans the whole tree) only permits README /
-CLAUDE\* / DOCS\* / TODO\* basenames. A post must also avoid the removal marker
-that gate reserves for TODO files — writing it here would be enough to fail the
-check, which is why this sentence does not quote it.
+The post needs the `DOCS-` start on its name.
+`scripts/check_md_naming.sh` checks the names of `.md` files.
+The `md-naming` `CI` job checks them too, and it scans the whole tree.
+Both checks pass the base names `README`, `CLAUDE*`, `DOCS*`, and `TODO*`, and no more.
+That gate keeps one mark for `TODO` files, the mark that drops a task.
+A post must not hold that mark.
+This page does not quote the mark, since the quote would fail the check.
 
-Frontmatter is strict (`src/lib/post-schema.ts`) — an unknown or malformed key
-fails the build and names the file:
+`src/lib/post-schema.ts` sets strict rules for the front block.
+A strange key or a bad key fails the build.
+The build then names the file.
 
 ```yaml
 ---
 title: Why I built todo
-date: 2026-08-29        # YYYY-MM-DD; the only place the date is written
+date: 2026-08-29        # the post sets its date in this one place, in the form `YYYY-MM-DD`
 summary: One line, used on the index and in link previews.
-tags: [flutter, sync]   # optional
-cover: ./cover.png      # optional; PNG or JPG — scrapers do not render SVG
-draft: false            # optional; true hides it everywhere
+tags: [flutter, sync]   # you may skip this key
+cover: ./cover.png      # you may skip this key; it takes `PNG` or `JPG`, since `scrapers` skip `SVG`
+draft: false            # you may skip this key; true hides the post from each page
 ---
 ```
 
-Images are resolved at build time, so they get content-hashed URLs and a
-mistyped path **fails `pnpm test`** rather than shipping as a 404. Assets under
-`src/content/blog/` are never inlined as data URIs, because a `cover:` has to
-be a real fetchable URL for `og:image`.
+The build finds each image.
+So each image gets a `URL` with a hash of its data.
+A wrong path **fails `pnpm test`**, so the site never ships a 404.
+The build never folds an image from `src/content/blog/` into the page as a `data URI`.
+The `cover:` needs a real `URL` that a bot can load, for `og:image`.
+So the build keeps each such image in its own file.
 
-## Writing a post in the browser
+## You can write a post in the browser
 
-`src/admin/` is a small service that edits the same directories you would edit
-by hand: it writes `DOCS-index.md`, drops uploads beside it, and then runs the
-build so the change is live. It is a separate process from the site — the site
-itself stays a static `dist/`, with no server behind it.
+`src/admin/` holds a small server.
+That server edits the same folders that you would edit by hand.
+It writes `DOCS-index.md` and drops each new file next to it.
+Then it runs the build, and the change goes live.
+It runs in its own process, and the site does not run it.
+The site stays a fixed `dist/`, and no server stands in front of it.
 
 ```bash
-pnpm build:admin                                    # service + editor page
-node dist-admin/admin.js session-secret             # a 32-byte hex secret
+pnpm build:admin                                    # this command builds the server and the editor page
+node dist-admin/admin.js session-secret             # this command prints a `32-byte` key in `hex`
 printf 'your password' | node dist-admin/admin.js hash-password
 
 PW_ADMIN_SESSION_SECRET=... PW_ADMIN_PASSWORD_HASH=... pnpm admin
 ```
 
-`build:admin` produces two things under `dist-admin/`: `admin.js`, the service,
-and `client/`, the editor page. The service serves the page and its bundle
-itself, so both have to be built before it will show you anything.
+`build:admin` makes two things in `dist-admin/`.
+`admin.js` holds the server.
+`client/` holds the editor page.
+The server serves the page and its code on its own.
+So you must build both before it shows you a thing.
 
-Then open `/admin`. Environment:
+Then you can load `/admin`.
+These keys set up the server:
 
-| Variable | Default | |
-| --- | --- | --- |
-| `PW_ADMIN_PASSWORD_HASH` | — | required; scrypt hash, never the password |
-| `PW_ADMIN_SESSION_SECRET` | — | required; >= 32 chars, signs the session cookie |
-| `PW_ADMIN_HOST` | `127.0.0.1` | loopback on purpose |
-| `PW_ADMIN_PORT` | `4321` | |
-| `PW_ADMIN_ROOT` | `process.cwd()` | repo root; also the build's working directory |
+- `PW_ADMIN_PASSWORD_HASH` has no default value.
+  - You must set it.
+  - It holds a `scrypt` hash, and it never holds the password.
+- `PW_ADMIN_SESSION_SECRET` has no default value.
+  - You must set it.
+  - It needs a length of at least 32 `chars`, and it signs the session cookie.
+- `PW_ADMIN_HOST` has the default value `127.0.0.1`.
+  - I chose that value, the `loopback`, with care.
+- `PW_ADMIN_PORT` has the default value `4321`.
+- `PW_ADMIN_ROOT` has the default value `process.cwd()`.
+  - It names the root of the repo.
+  - The build takes that folder as its work folder too.
 
-**Reach it over `localhost`, never over a plain-http LAN address.** The session
-cookie is `Secure`, so a browser served the editor from `http://192.168.x.x`
-accepts the login and then silently drops the cookie: every request after it
-comes back 401. Browsers exempt `localhost`, which is why the deployed service
-binds to loopback and is reached through an SSH tunnel:
+**You must reach it through `localhost`, and never through a plain `http` `LAN` link.**
+The session cookie has the `Secure` flag.
+Let's say that a browser loads the editor page from `http://192.168.x.x`.
+It takes the sign in, and then it drops the cookie with no word.
+So each request after that gets a 401.
+Each browser lifts that rule for `localhost`.
+So the live server ties its port to the `loopback`.
+You reach it through an `SSH tunnel`:
 
 ```bash
-ssh -N -L 4321:127.0.0.1:4321 <server>   # then open http://localhost:4321/admin
+ssh -N -L 4321:127.0.0.1:4321 <server>   # then you load `http://localhost:4321/admin`
 ```
 
-There is deliberately no Caddy route for it. The site is public; its editor is
-not on the internet at all.
+I gave it no `Caddy` route, and I made that choice with care.
+The site is public, but the web can't reach its editor at all.
 
-What the service guarantees, and why each one is a test rather than a habit:
+The server keeps these rules.
+A test checks each rule, so no rule hangs on a good wish.
 
-- A save is refused if the body or `cover:` names an image that is not on
-  disk, **before** anything is written — the same check `posts.test.ts` runs
-  over the committed corpus, so the editor cannot produce a post the repo
-  would reject.
-- Slugs and image filenames are allowlists (`guards.ts`), so `..` and `/`
-  never need to be blocked individually.
-- Builds are serialised: two saves in a row queue rather than sharing `dist/`.
-- Login is throttled globally — five failures buys a 15-minute lockout.
-- A save runs the full `pnpm build` (blog lint, `astro check`, `astro build`).
+- The server turns down a save when the post names a lost image.
+  - So the disk must hold each image that the post names.
+  - That check reads the main text and `cover:`.
+  - The server runs the check **before** it writes a file.
+  - `posts.test.ts` runs the same check on the posts in the repo.
+  - So the editor can't make a post that the repo would turn down.
+- `guards.ts` lists the slugs and image file names that it lets in.
+  - So it never needs to block `..` and `/` one by one.
+- The server runs one build at a time.
+  - Two saves in a row wait in line, so they don't share `dist/`.
+- The server caps the sign in tries of all users as one pool.
+  - Five fails lock it for 15 minutes.
+- A save runs the full `pnpm build`.
+  - That build runs the steps `blog lint`, `astro check`, and `astro build`.
 
-Posts written here are ordinary files: commit them like any other change.
+The editor writes plain files.
+You commit those files like each other change.
 
-## Layout
+## The code has this shape
 
-- `src/lib/` — `github.ts` + `projects.ts` (projects feed, rendered in the
-  browser), `duration.ts` + `cv-durations.ts` (live job durations),
-  `markup.ts` (`**bold**` runs), `frontmatter.ts` + `post-schema.ts` +
-  `posts.ts` + `markdown-images.ts` (the blog corpus), `head.ts` (per-page
-  meta tags), `nav.ts`, `site.ts` (the public origin),
-  `rehype-highlight-lite.ts` + `rehype-external-links.ts` (markdown);
-  agent-facing output (AgentReady): `agent-head.ts` (catalog/llms/mirror links + JSON-LD, 404 head),
-  `discovery.ts` (robots.txt, sitemap.xml, llms.txt, ai-catalog.json),
-  `mirror.ts` + `cv-markdown.ts` (`/index.md`, `/blog.md`, `/blog/<slug>.md`),
-  `jsonld.ts`
-- `src/pages/` — routes (`index`, `blog/index`, `blog/[slug]`, `404`) and
-  endpoints (`robots.txt`, `sitemap.xml`, `llms.txt`,
-  `.well-known/ai-catalog.json`, `[...path].md`); `src/layouts/base.astro`
-- `src/content.config.ts` — the `blog` collection
-- `src/components/` — `.astro`: `hero`, `projects`, `markup`, `cv-section`,
-  `experience-item`, `site-nav`, `home`, `blog-index`, `post-page`,
-  `post-body`, `post-meta`, `not-found`
-- `src/content/blog/` — the posts
-- `src/admin/server/` — the editor service: `handler.ts` (every route, as
-  one pure function) with `shell-routes.ts` (page, assets, service worker),
-  `validate.ts`, `deps.ts`, `responses.ts`; `store.ts`, `guards.ts`, `auth.ts`,
-  `rate-limit.ts`, `builder.ts`, and the runtime edges `index.ts` /
-  `node-fs.ts` / `process.ts` / `config.ts`
-- `src/admin/client/` — the editor page: `index.html`, `editor.css`, `editor*.ts`. It is
-  offline first: saves, deletes and picked images land on the device
-  (`offline-store.ts`, `files.ts`) and sync when the service answers;
-  `sw.ts` / `sw-shell.ts` keep the page itself, so `/admin` opens with the
-  service down
-- `src/data/` — `cv.json` (content) + `cv.ts` (typed view)
-- `public/cv.pdf` — the rendered CV, offered as a download
+- `src/lib/` holds the shared code.
+  - `github.ts` and `projects.ts` build the feed of my code work.
+  - The browser draws that feed.
+  - `duration.ts` and `cv-durations.ts` count the live job times.
+  - `markup.ts` draws the `**bold**` runs.
+  - The files `frontmatter.ts`, `post-schema.ts`, `posts.ts`, and `markdown-images.ts` load the posts.
+  - `head.ts` writes the `meta` tags for each page.
+  - `nav.ts` holds the `nav` code.
+  - `site.ts` holds the public root `URL`.
+  - `rehype-highlight-lite.ts` and `rehype-external-links.ts` shape the `markdown`.
+  - A few files write the text for bots (`AgentReady`).
+  - `agent-head.ts` writes the links to the `catalog`, `llms`, and `mirror` files.
+  - It writes the `JSON-LD` and the `404` head too.
+  - `discovery.ts` writes the files `robots.txt`, `sitemap.xml`, `llms.txt`, and `ai-catalog.json`.
+  - `mirror.ts` and `cv-markdown.ts` write `/index.md`, `/blog.md`, and `/blog/<slug>.md`.
+  - `jsonld.ts` holds the last of that code.
+- `src/pages/` holds the routes and the end points.
+  - The routes have the names `index`, `blog/index`, `blog/[slug]`, and `404`.
+  - The end points have the names `robots.txt`, `sitemap.xml`, and `llms.txt`.
+  - Two more end points have the names `.well-known/ai-catalog.json` and `[...path].md`.
+  - `src/layouts/base.astro` holds the base page.
+- `src/content.config.ts` sets up the `blog` set of posts.
+- `src/components/` holds the `.astro` parts.
+  - It holds `hero`, `projects`, `markup`, `cv-section`, `experience-item`, and `site-nav`.
+  - It holds `home`, `blog-index`, `post-page`, `post-body`, `post-meta`, and `not-found`.
+- `src/content/blog/` holds the posts.
+- `src/admin/server/` holds the code of the editor's server.
+  - `handler.ts` holds each route in one pure `function`.
+  - `shell-routes.ts` serves the page, its files, and the `service worker`.
+  - `validate.ts`, `deps.ts`, and `responses.ts` help `handler.ts`.
+  - It also holds the files `store.ts`, `guards.ts`, `auth.ts`, `rate-limit.ts`, and `builder.ts`.
+  - `index.ts`, `node-fs.ts`, `process.ts`, and `config.ts` touch the real world.
+- `src/admin/client/` holds the editor page: `index.html`, `editor.css`, and `editor*.ts`.
+  - The page puts the user's work on the device first, and it works offline.
+  - It keeps each save, each drop, and each picked image on the device.
+  - `offline-store.ts` and `files.ts` do that job.
+  - They sync the work once the server comes back up.
+  - `sw.ts` and `sw-shell.ts` keep a copy of the page.
+  - So the browser still shows `/admin` when the server is down.
+- `src/data/` holds `cv.json` (the text) and `cv.ts` (the view with types).
+- `public/cv.pdf` holds the built CV, and the site lets you save it.
 
-## Deployment
+## My home server runs the site
 
-The static `dist/` is served behind a shared Caddy edge on my home server. The
-deploy/orchestration script (`setup_personal_website.sh`) lives in my
-[testsAndMisc](https://github.com/kuhyx/testsAndMisc) repo, since it also moves
-Gitea and manages the reverse-proxy edge; it builds this repo and serves `dist/`
-from a loopback container fronted by Caddy on `kuhy.duckdns.org`.
+A shared `Caddy` edge on my home server serves the fixed `dist/`.
+`setup_personal_website.sh` sets up the site.
+My [`testsAndMisc`](https://github.com/kuhyx/testsAndMisc) repo holds that script.
+That repo holds it since the script moves `Gitea` as well.
+The script runs the `reverse-proxy` edge too.
+It builds this repo and serves `dist/` from a `container` on the `loopback`.
+`Caddy` serves that `container` on `kuhy.duckdns.org`.
