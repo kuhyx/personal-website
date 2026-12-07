@@ -1,0 +1,167 @@
+\documentclass[letterpaper,10.8pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{kuhy-credit}
+\usepackage{fancyhdr}
+\usepackage{polski}
+\usepackage[utf8]{inputenc}
+
+% ============================================================
+% LANGUAGE TOGGLE — uncomment \polishtrue for Polish version
+% ============================================================
+\newif\ifpolish
+% \polishtrue
+
+% Bilingual shorthand: \bil{Polish}{English}
+\newcommand{\bil}[2]{\ifpolish #1\else #2\fi}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% kuhy logo (linked to the site) in every page's bottom-right margin; the
+% package is vendored by scripts/sync_kuhy_credit.sh.
+\setlength{\kuhycreditsize}{8mm}
+\kuhycreditcorner[4mm]
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.375in}
+\addtolength{\evensidemargin}{-0.375in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1in}
+
+\urlstyle{rm}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-3pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[2]{
+  \item\small{
+    \textbf{#1}{: #2 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeItemWithoutTitle}[1]{
+  \item\small{
+    {\vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubItem}[2]{\resumeItem{#1}{#2}\vspace{-4pt}}
+
+\renewcommand{\labelitemii}{$\circ$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  CV STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+
+%----------HEADING-----------------
+\begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+  \textbf{{\LARGE \bil{mgr in\.{z}.}{MSc eng.} Krzysztof Rudnicki}} & \bil{E-mail}{Email}: \href{mailto:krzysztofrudnicki0@protonmail.com}{krzysztofrudnicki0@protonmail.com}\\
+  \href{https://www.linkedin.com/in/kuchy}{linkedin.com/in/kuchy} & \bil{Tel.}{Phone}: +48 516 501 330 \\
+  \href{https://github.com/kuhyx}{github.com/kuhyx} \\
+\end{tabular*}
+
+%----------SUMMARY-----------------
+\section{\bil{Podsumowanie}{Summary}}
+\bil{Inżynier full-stack z ponad 4-letnim doświadczeniem komercyjnym w tworzeniu aplikacji webowych. Biegły w ekosystemach React, TypeScript, Angular oraz Python. Samodzielnie dostarcza kompletne produkty od projektu po wdrożenie.}{Full-stack engineer with over 4 years of commercial experience building web applications. Proficient in React, TypeScript, Angular, and Python ecosystems. Proven track record of independently delivering complete products from design through deployment.}
+
+%-----------EDUCATION-----------------
+\section{\bil{Edukacja}{Education}}
+
+      \textbf{\bil{Politechnika Warszawska}{Warsaw University of Technology}} \\
+      \resumeSubHeadingListStart
+        \resumeSubItem{\bil{Tytuł inżyniera}{Engineering Degree}} {\bil{Informatyka, 2019–2023}{Computer Science, 2019–2023}}
+        \resumeSubItem{\bil{Tytuł magistra}{Master's Degree}} {\bil{Informatyka, 2023–2026, ocena na dyplomie: 5.0/5.0}{Computer Science, 2023–2026, diploma grade: 5.0/5.0}}
+      \resumeSubHeadingListEnd
+
+%-----------EXPERIENCE-----------------
+\section{\bil{Doświadczenie zawodowe}{Professional Experience}}
+
+    {AI Clearing, \bil{Warszawa}{Warsaw}} \\
+    {\bil{Full-Stack Engineer}{Full-Stack Engineer}, \bil{czerwiec 2024}{June 2024} -- \bil{obecnie}{present} [\bil{2 lata i 5 miesięcy}{2 years and 5 months}]}
+
+      \resumeSubHeadingListStart
+        \resumeSubItem{\bil{Platforma do przesyłania dużej liczby plików}{Large-scale file upload platform}}{\bil{Samodzielnie zaprojektowane i dostarczone rozwiązanie full-stack obsługujące 20,000–100,000 plików w jednej partii, używane codziennie przez klientów i podwykonawców, zastępujące ręczny proces i znacząco przyspieszające wewnętrzne obiegi pracy. \textbf{React, TypeScript, FastAPI, Python, SQL}}{Solely designed and delivered a full-stack file upload platform handling 20,000–100,000 files per batch, used daily by clients and contractors, replacing a manual process and significantly accelerating internal workflows. \textbf{React, TypeScript, FastAPI, Python, SQL}}}
+        \resumeSubItem{\bil{Czat dla asystenta AI}{AI assistant chat interface}}{\bil{Interfejs czatu asystenta AI z wejściem głosowym, odpowiedziami audio w czasie rzeczywistym i interaktywnymi kontrolkami mapy, umożliwiający użytkownikom odpytywanie danych i manipulowanie obiektami geoprzestrzennymi bezpośrednio z konwersacji. \textbf{React, TypeScript, FastAPI, Python, SQL}}{Built an AI assistant chat with voice input, real-time audio responses, and interactive map controls, enabling users to query data and manipulate geospatial objects directly from conversations. \textbf{React, TypeScript, FastAPI, Python, SQL}}}
+        \resumeSubItem{\bil{Rozwój i utrzymanie platformy}{Platform development and maintenance}}{\bil{Dostarczonych ponad 290 merge requestów w repozytoriach frontend i backend, obejmujących ponad 1,000 plików. Główne obszary: konfiguracja danych, narzędzia kontroli jakości, wizualizacje map i internacjonalizacja w 10 językach. \textbf{React, TypeScript, FastAPI, Python}}{Shipped 290+ merge requests across frontend and backend repositories, touching 1,000+ files. Key areas: data configuration tooling, quality-assurance workflows, map visualisations, and internationalisation across 10 locales. \textbf{React, TypeScript, FastAPI, Python}}}
+\resumeSubHeadingListEnd
+
+    {Delta Electronics Sp. z o.o., \bil{Warszawa}{Warsaw}} \\
+    {\bil{Frontend Developer}{Frontend Developer}, \bil{listopad 2022}{November 2022} -- \bil{lipiec 2024}{July 2024} [\bil{1.5 roku}{1.5 years}]}
+
+      \resumeSubHeadingListStart
+        \resumeSubItem{\bil{Dashboard konfiguracji sieci ładowarek EV}{EV charger grid configuration dashboard}}{\bil{Samodzielnie zaprojektowany i dostarczony dashboard do zarządzania siecią ładowarek samochodów elektrycznych z monitorowaniem zużycia energii w czasie rzeczywistym przez WebSocket i wizualizacjami \textbf{ChartJS}. Udokumentowany przed implementacją i utrzymywany równolegle z kodem. \textbf{Angular, TypeScript, SCSS, Tailwind}}{Solely designed and delivered a real-time configuration dashboard for managing a grid of EV chargers, featuring live energy consumption monitoring via WebSocket and \textbf{ChartJS} visualisations. Documented before implementation and maintained alongside development. \textbf{Angular, TypeScript, SCSS, Tailwind}}}
+        \resumeSubItem{\bil{Platforma automatyzacji testów oprogramowania ładowarek}{Charger software test automation platform}}{\bil{Samodzielnie zaprojektowana i dostarczona platforma do tworzenia, projektowania i uruchamiania automatycznych testów oprogramowania ładowarek EV, od interfejsu użytkownika przez API po bazę danych. \textbf{Angular, Nest, Postgres} (via \textbf{Prisma})}{Solely designed and delivered an end-to-end test automation platform for EV charger software, covering UI, API, and database layers. \textbf{Angular, Nest, Postgres} (via \textbf{Prisma})}}
+        \resumeSubItem{\bil{Skrypt Bash do testów wytrzymałościowych kabli}{Cable durability test script}}{\bil{\textbf{Bash} skrypt sterujący routerem Teltonika RUT955 do włączania i wyłączania styczników, przesuwający kable ładowarki w celu testów wytrzymałościowych}{\textbf{Bash} script controlling a Teltonika RUT955 router to toggle contactors and move charger cables forward and backward for durability testing}}
+        \resumeSubItem{\bil{Modernizacja oprogramowania konfiguracyjnego}{Legacy software modernisation}}{\bil{Strona w \textbf{Angular} zastępująca starszy serwis do składania zamówień na ładowarki EV}{\textbf{Angular} application replacing an older system used to place orders for EV chargers}}
+\resumeSubHeadingListEnd
+
+    {Radioactive Rat Sp. z o.o., \bil{Warszawa}{Warsaw}} \\
+    {\bil{Junior Full-Stack Developer}{Junior Full-Stack Developer}, \bil{grudzień 2021}{December 2021} -- \bil{listopad 2022}{November 2022} [\bil{1 rok}{1 year}]}
+
+      \resumeSubHeadingListStart
+        \resumeSubItem{\bil{Serwis crowdfundingowy}{Crowdfunding platform}}{\bil{Rozwój i utrzymanie platformy crowdfundingowej — dostarczanie poprawek i funkcjonalności na podstawie zgłoszeń testerów i klientów. Głównie frontend (\textbf{Angular, TypeScript}); dodatkowo bot Twitch w \textbf{Node.js}}{Developed and maintained a crowdfunding platform, shipping bug fixes and features from tester and client feedback. Primarily frontend (\textbf{Angular, TypeScript}); also built a Twitch bot in \textbf{Node.js}}}
+        \resumeSubItem{\bil{Kiosk telemedyczny}{Telemedic kiosk deployment}}{\bil{Wdrożenie zamkniętego kiosku Ubuntu dla aplikacji Electron — konfiguracja systemu, wyświetlacza, autostartu, blokady wyjścia i nasłuchiwania zdarzeń. Autorska dokumentacja wdrożeniowa. \textbf{Bash}, TypeScript}{Deployed a locked-down Ubuntu kiosk for a telemedic Electron app — configured OS, display, auto-start, exit prevention, and event listeners. Authored deployment documentation. \textbf{Bash}, TypeScript}}
+        \resumeSubItem{\bil{System antycheatowy do gry mobilnej}{Mobile game anti-cheat system}}{\bil{Samodzielnie zaprojektowany i dostarczony system antycheatowy: przechwytywanie zdarzeń na froncie, weryfikacja po stronie serwera, integracja front-back, utrwalanie danych przez GraphQL. \textbf{Nest, TypeScript}}{Solely designed and delivered an anti-cheat system for a mobile game: frontend event capture, server-side verification, front-back integration, and data persistence via GraphQL. \textbf{Nest, TypeScript}}}
+\resumeSubHeadingListEnd
+
+%-----------VOLUNTEER-----------------
+\section{\bil{Wolontariat}{Volunteer Work}}
+  \textbf{\bil{Studenckie stowarzyszenie twórców gier POLYGON}{POLYGON Student Association for Game Developers}} \\
+  \bil{Wiceprezes, styczeń 2022 – październik 2022}{Vice President, January 2022 – October 2022} \\
+  \bil{Prezes, październik 2022 – listopad 2024}{President, October 2022 – November 2024} \\
+  \bil{Zarządzanie największym w Polsce studenckim stowarzyszeniem twórców gier, podział zadań, organizacja wykładów, projektów semestralnych, wnioskowanie o dofinansowania z uczelni}{Managed the largest student game-development association in Poland, distributing tasks, organising lectures, semester projects, and applying for university funding}
+
+  \textbf{\bil{Grupa Teatralna Politechniki Warszawskiej}{Warsaw University of Technology Theatre Group}} \\
+  \bil{Aktor, listopad 2024 – obecnie}{Actor, November 2024 – present} \\
+  \bil{Doskonalenie umiejętności prezentacyjnych, praca zespołowa i występy pod presją publiczności}{Developing presentation skills, teamwork, and performing under audience pressure}
+
+%--------SKILLS------------
+\section{\bil{Umiejętności}{Skills}}
+	\resumeSubHeadingListStart
+	\resumeSubItem{\bil{Języki programowania}{Programming Languages}}{\bil{\textbf{TypeScript}, JavaScript, C++, C, C\#}{\textbf{TypeScript}, JavaScript, C++, C, C\#}}
+	\resumeSubItem{\bil{Języki skryptowe}{Scripting Languages}}{\bil{Bash, Python, SQL}{Bash, Python, SQL}}
+	\resumeSubItem{\bil{Frameworki i biblioteki}{Frameworks \& Libraries}}{\bil{\textbf{React}, Angular, FastAPI, Nest, Tailwind, Electron, Ionic}{\textbf{React}, Angular, FastAPI, Nest, Tailwind, Electron, Ionic}}
+	\resumeSubItem{\bil{Narzędzia}{Tools}}{\bil{\textbf{Git}, GitHub, GitLab, Docker, Linux, Node.js, ChartJS, LaTeX}{\textbf{Git}, GitHub, GitLab, Docker, Linux, Node.js, ChartJS, LaTeX}}
+	\resumeSubItem{\bil{Kompetencje miękkie}{Soft Skills}}{\bil{Przywództwo, zarządzanie czasem, praca zespołowa, samodzielność, inicjatywa}{Leadership, Time Management, Teamwork, Self-directed, Initiative}}
+	\resumeSubItem{\bil{Języki}{Languages}}{\bil{Polski — ojczysty, Angielski — C2}{Polish — native, English — C2}}
+\resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------------
+\section{\bil{Projekty własne}{Side Projects}}
+\resumeSubHeadingListStart
+\resumeSubItem{\bil{Tryb skupienia telefonu}{Phone Focus Mode}}{\bil{Narzędzie ADB i Magisk oparte na lokalizacji GPS, które automatycznie blokuje niepotrzebne aplikacje w promieniu 500 m od domu — formuła Haversine, histereza, tryb awaryjny, trwałość stanu. \textbf{Bash}, Android ADB. \href{https://github.com/kuhyx/testsAndMisc/tree/main/phone_focus_mode}{LINK}}{GPS-based ADB \& Magisk tool that automatically disables non-whitelisted apps within 500 m of home — Haversine formula, hysteresis, fail-safe, state persistence. \textbf{Bash}, Android ADB. \href{https://github.com/kuhyx/testsAndMisc/tree/main/phone_focus_mode}{LINK}}}
+\resumeSubItem{\bil{Aplikacja łącząca ludzi z mediatorami}{Legal hackathon mediator app}}{\bil{Stworzona w 48 h podczas hackathonu prawniczego. Aplikacja mobilna pozwalająca opisać sprawę, wyliczyć koszty i czas oraz zaproponować mediatora. \textbf{Angular, Python, Flask}. \href{https://github.com/kuhyx/ARAI}{LINK}}{Built in 48 hours at a legal hackathon. Mobile-friendly app to describe a lawsuit, estimate cost and duration, and propose a mediator. \textbf{Angular, Python, Flask}. \href{https://github.com/kuhyx/ARAI}{LINK}}}
+\resumeSubItem{\bil{Skrypty automatyzujące Linux}{Linux automation scripts}}{\bil{Repozytorium skryptów do automatyzacji pracy w Linuksie i zwiększania produktywności — CI, linting, pre-commit hooks. \textbf{Bash, Python}. \href{https://github.com/kuhyx/testsAndMisc}{LINK}}{Repository of productivity and system-administration scripts with CI, linting, and pre-commit hooks. \textbf{Bash, Python}. \href{https://github.com/kuhyx/testsAndMisc}{LINK}}}
+\resumeSubHeadingListEnd
+
+\vfill
+{\footnotesize \bil{Wyra\.{z}am zgod\k{e} na przetwarzanie moich danych osobowych na potrzeby rekrutacji na stanowisko, na kt\'ore aplikuj\k{e}.}{I consent to the processing of my personal data for recruitment purposes.}}
+
+\end{document}
