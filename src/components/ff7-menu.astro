@@ -1,0 +1,293 @@
+---
+/**
+ * Easter egg: ↑ ↑ ↓ ↓ ← → ← → B A (or the same as swipes and taps on a phone)
+ * opens the CV as a Final Fantasy VII main menu. The whole menu sits in a
+ * <template>, so no page paints it (textgate) until the code is entered, and
+ * the fan-made `@bruceblay/materia-ui-css` (MIT) loads only then.
+ *
+ * Unofficial fan homage; Final Fantasy VII is a trademark of Square Enix.
+ * The Reactor7 font that ships with materia-ui-css is CC BY-NC-SA by Caveras.
+ */
+import { cv } from "../data/cv";
+import { heroLevel, plainList } from "../lib/ff7-menu";
+import { assetPath } from "../lib/logo";
+
+const ORB = ["magic", "command", "support", "independent", "summon"] as const;
+const { level, expPercent } = heroLevel(cv.experience.map((job) => job.start), new Date());
+const [job] = cv.experience;
+const materia = cv.skills.slice(0, 4).flatMap((row, index) =>
+  plainList(row.valueEn).map((name) => ({ name, orb: ORB[index % ORB.length] })),
+);
+const strip = (text: string): string => text.replaceAll("**", "");
+const COMMANDS = [
+  ["status", "Status"],
+  ["materia", "Materia"],
+  ["equip", "Equip"],
+  ["order", "Order"],
+  ["limit", "Limit"],
+  ["items", "Key Items"],
+  ["phs", "PHS"],
+  ["save", "Save"],
+  ["quit", "Quit"],
+] as const;
+---
+
+<template id="ff7-menu-template">
+  <dialog class="ff7-menu mako-root" aria-label="Final Fantasy VII menu">
+    <div class="ff7-grid">
+      <div class="mako-window ff7-main">
+        <div class="mako-character ff7-hero">
+          <div class="mako-portrait"><img src={assetPath("180.png")} alt="" /></div>
+          <div class="ff7-stack">
+            <div>{cv.header.name}</div>
+            <div class="ff7-pair"><span class="mako-label">LV</span><span class="mako-num">{level}</span></div>
+            <div class="ff7-pair"><span class="mako-label">HP</span><span class="mako-num">9999/9999</span></div>
+            <div class="ff7-pair"><span class="mako-label">MP</span><span class="mako-num">999/999</span></div>
+          </div>
+          <div class="ff7-stack">
+            <div class="mako-gauge mako-gauge--indented">
+              <div class="mako-gauge-header"><span>next level</span></div>
+              <div class="mako-gauge-track--boxed"><div class="mako-gauge-fill--exp" style={`width:${expPercent}%`}></div></div>
+            </div>
+            <div class="mako-gauge mako-gauge--indented">
+              <div class="mako-gauge-header"><span>Limit level <span class="mako-num">4</span></span></div>
+              <div class="mako-gauge-track--boxed"><div class="mako-gauge-fill--limit" data-full="true" style="width:100%"></div></div>
+            </div>
+          </div>
+        </div>
+        <hr class="mako-divider" />
+
+        <section data-panel="status">
+          <p>{strip(cv.summary.en)}</p>
+          {cv.education.flatMap((school) => school.entries.map((entry) => (
+            <div class="mako-stat-row"><span class="mako-yellow">{entry.degreeEn}</span><span>{entry.detailEn}</span></div>
+          )))}
+        </section>
+
+        <section data-panel="materia" hidden>
+          <ul class="ff7-materia">
+            {materia.map((orb) => <li><span class={`mako-materia-orb mako-materia-orb--${orb.orb}`}></span>{orb.name}</li>)}
+          </ul>
+        </section>
+
+        <section data-panel="equip" hidden>
+          <div class="mako-stat-row"><span class="mako-label">Wpn.</span><span>{job?.roleEn}</span></div>
+          <div class="mako-stat-row"><span class="mako-label">Arm.</span><span>{job?.company}</span></div>
+          <div class="mako-stat-row"><span class="mako-label">Acc.</span><span>{plainList(cv.skills[3]?.valueEn ?? "").slice(0, 3).join(" · ")}</span></div>
+        </section>
+
+        <section data-panel="order" hidden>
+          {cv.experience.map((entry) => (
+            <div class="mako-stat-row">
+              <span><span class="mako-yellow">{entry.company}</span> {entry.roleEn}</span>
+              <span class="mako-muted">{entry.startLabelEn} – {entry.endLabelEn}</span>
+            </div>
+          ))}
+        </section>
+
+        <section data-panel="limit" hidden>
+          {cv.volunteer.map((org) => (
+            <div>
+              <p class="mako-yellow">{org.orgEn}</p>
+              {org.rolesEn.map((role) => <p>{role}</p>)}
+              <p class="mako-muted">{strip(org.descEn)}</p>
+            </div>
+          ))}
+        </section>
+
+        <section data-panel="items" hidden>
+          {cv.sideProjects.map((project) => (
+            <p><a href={project.url} class="mako-yellow">{project.titleEn}</a><br /><span class="mako-muted">{strip(project.descEn)}</span></p>
+          ))}
+        </section>
+
+        <section data-panel="phs" hidden>
+          <p><a href={`mailto:${cv.header.email}`}>{cv.header.email}</a></p>
+          <p><a href={cv.header.github}>{cv.header.github}</a></p>
+          <p><a href={cv.header.linkedin}>{cv.header.linkedin}</a></p>
+        </section>
+
+        <section data-panel="save" hidden>
+          <p><a href="/cv.pdf" download class="mako-yellow">cv.pdf</a></p>
+        </section>
+
+        <p class="mako-muted ff7-credit">
+          Fan homage. Final Fantasy VII is a trademark of Square Enix. Look: materia-ui (MIT); font: Reactor7 by Caveras (CC BY-NC-SA).
+        </p>
+      </div>
+
+      <div class="mako-window ff7-commands">
+        <ul class="mako-list" role="menu">
+          {COMMANDS.map(([id, label]) => (
+            <li class="mako-list-item"><button type="button" role="menuitem" data-command={id}>{label}</button></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="mako-window mako-window--compact ff7-time">
+        <div class="mako-stat-row"><span class="mako-label">Time</span><span class="mako-num" data-play-time>0:00:00</span></div>
+        <div class="mako-stat-row"><span class="mako-label">Gil</span><span class="mako-num">{cv.sideProjects.length * 1000}</span></div>
+      </div>
+
+      <div class="mako-window mako-window--compact ff7-location">{job?.locationEn}</div>
+    </div>
+  </dialog>
+</template>
+
+<script>
+  import { KONAMI, konamiStep, playTime, swipeKey } from "../lib/ff7-menu";
+
+  let progress = 0;
+  let open = false;
+
+  function show(dialog: HTMLDialogElement, panel: string): void {
+    for (const section of dialog.querySelectorAll<HTMLElement>("[data-panel]")) {
+      section.hidden = section.dataset.panel !== panel;
+    }
+  }
+
+  function moveCursor(button: HTMLElement, cursor: HTMLElement): void {
+    button.prepend(cursor);
+  }
+
+  async function unlock(): Promise<void> {
+    const template = document.querySelector<HTMLTemplateElement>("#ff7-menu-template");
+    if (open || template === null) return;
+    open = true;
+    // ?inline keeps Astro from hoisting the sheet into every page: it loads
+    // as a lazy chunk only now, and goes in as one <style>.
+    const { default: css } = await import("@bruceblay/materia-ui-css/mako.css?inline");
+    if (document.querySelector("style[data-materia]") === null) {
+      const sheet = document.createElement("style");
+      sheet.dataset.materia = "";
+      sheet.textContent = css;
+      document.head.append(sheet);
+    }
+    const dialog = template.content.firstElementChild?.cloneNode(true);
+    if (!(dialog instanceof HTMLDialogElement)) return;
+    document.body.append(dialog);
+
+    const cursor = document.createElement("span");
+    cursor.className = "mako-cursor mako-cursor--animated";
+    cursor.setAttribute("aria-hidden", "true");
+    const buttons = [...dialog.querySelectorAll<HTMLButtonElement>("[data-command]")];
+    const started = Date.now();
+    const clock = dialog.querySelector<HTMLElement>("[data-play-time]");
+    const timer = setInterval(() => {
+      if (clock !== null) clock.textContent = playTime(Date.now() - started);
+    }, 1000);
+
+    for (const button of buttons) {
+      button.addEventListener("focus", () => { moveCursor(button, cursor); });
+      button.addEventListener("mouseenter", () => { button.focus(); });
+      button.addEventListener("click", () => {
+        const command = button.dataset.command ?? "status";
+        if (command === "quit") dialog.close();
+        else show(dialog, command);
+      });
+    }
+    dialog.addEventListener("keydown", (event) => {
+      const at = buttons.indexOf(document.activeElement as HTMLButtonElement);
+      if (at < 0 || (event.key !== "ArrowDown" && event.key !== "ArrowUp")) return;
+      event.preventDefault();
+      const step = event.key === "ArrowDown" ? 1 : -1;
+      buttons[(at + step + buttons.length) % buttons.length]?.focus();
+    });
+    dialog.addEventListener("close", () => {
+      clearInterval(timer);
+      dialog.remove();
+      open = false;
+    });
+    dialog.showModal();
+    buttons[0]?.focus();
+  }
+
+  function feed(key: string): void {
+    progress = konamiStep(progress, key);
+    if (progress === KONAMI.length) {
+      progress = 0;
+      void unlock();
+    }
+  }
+
+  document.addEventListener("keydown", (event) => {
+    if (!open) feed(event.key);
+  });
+
+  let touchX = 0;
+  let touchY = 0;
+  document.addEventListener("touchstart", (event) => {
+    const touch = event.changedTouches[0];
+    if (touch === undefined) return;
+    touchX = touch.clientX;
+    touchY = touch.clientY;
+  }, { passive: true });
+  document.addEventListener("touchend", (event) => {
+    const touch = event.changedTouches[0];
+    if (open || touch === undefined) return;
+    feed(swipeKey(touch.clientX - touchX, touch.clientY - touchY, progress));
+  }, { passive: true });
+</script>
+
+<style>
+  .ff7-menu {
+    background: #000;
+    border: 0;
+    color: var(--mako-ink);
+    max-height: 96vh;
+    overflow: auto;
+    padding: 8px;
+    width: min(980px, 96vw);
+  }
+  .ff7-menu::backdrop { background: rgb(0 0 0 / 0.85); }
+  .ff7-grid {
+    display: grid;
+    gap: 8px;
+    grid-template-areas: "main commands" "main time" "main location";
+    grid-template-columns: 1fr 210px;
+    grid-template-rows: auto auto 1fr;
+  }
+  .ff7-main { grid-area: main; min-height: 440px; }
+  .ff7-commands { grid-area: commands; padding-left: 8px; }
+  .ff7-time { grid-area: time; }
+  .ff7-location { align-self: start; grid-area: location; text-align: center; }
+  .ff7-hero { align-items: start; display: grid; gap: 16px; grid-template-columns: auto auto 1fr; }
+  .ff7-stack { display: grid; gap: 4px; }
+  .ff7-pair { align-items: baseline; display: grid; gap: 8px; grid-template-columns: 32px 1fr; }
+  .ff7-materia { display: grid; gap: 6px 16px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); list-style: none; margin: 0; padding: 0; }
+  .ff7-materia li { align-items: center; display: flex; gap: 8px; }
+  .mako-list { list-style: none; margin: 0; padding: 0; }
+  .mako-list-item button {
+    align-items: center;
+    background: none;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    display: flex;
+    font: inherit;
+    min-height: 30px;
+    padding: 0 0 0 44px;
+    position: relative;
+    text-align: left;
+    text-shadow: inherit;
+    width: 100%;
+  }
+  .mako-list-item button:focus-visible { outline: none; }
+  .mako-list-item button :global(.mako-cursor) { left: -6px; position: absolute; }
+  .ff7-main a:not(.mako-yellow) { color: inherit; }
+  .ff7-main p { margin: 0 0 8px; }
+  .ff7-credit { font-size: 15px; margin-top: 16px !important; opacity: 0.75; }
+  @media (max-width: 680px) {
+    .ff7-grid { grid-template-areas: "commands" "main" "time" "location"; grid-template-columns: minmax(0, 1fr); }
+    .ff7-grid > * { min-width: 0; }
+    .ff7-main { overflow-wrap: anywhere; }
+    .ff7-commands { padding-left: 0; }
+    .mako-list-item button { padding-left: 36px; white-space: nowrap; }
+    .ff7-menu { height: 100dvh; margin: 0; max-height: none; max-width: none; padding: 4px; width: 100vw; }
+    .ff7-main :global(.mako-num) { white-space: nowrap; }
+    .ff7-hero { grid-template-columns: auto 1fr; }
+    .ff7-hero > .ff7-stack:last-child { grid-column: 1 / -1; }
+    .ff7-commands .mako-list { display: grid; grid-template-columns: 1fr 1fr; }
+    .ff7-main { min-height: 0; }
+  }
+</style>

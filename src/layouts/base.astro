@@ -8,6 +8,7 @@
  */
 import "@kuhyx/web-ui/tokens.css";
 import "../styles/index.css";
+import Ff7Menu from "../components/ff7-menu.astro";
 import SiteNav from "../components/site-nav.astro";
 import { headFor } from "../lib/agent-head";
 import { FAVICON_SVG, assetPath } from "../lib/logo";
@@ -42,6 +43,7 @@ const { path, current } = Astro.props;
         <kuhy-credit placement="above" align="end" style="--kuhy-credit-size:32px"></kuhy-credit>
       </footer>
     </main>
+    <Ff7Menu />
     <script>
       import "@kuhyx/kuhy-credit";
     </script>

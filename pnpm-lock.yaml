@@ -190,6 +190,9 @@ importers:
       '@astrojs/markdown-remark':
         specifier: 7.3.10
         version: 7.3.10(supports-color@7.2.0)
+      '@bruceblay/materia-ui-css':
+        specifier: 0.1.3
+        version: 0.1.3
       '@kuhyx/kuhy-credit':
         specifier: github:kuhyx/utils#kuhy-credit-v0.3.0&path:/kuhy_credit/web
         version: https://codeload.github.com/kuhyx/utils/tar.gz/c3946412729991bf1e9c3b6a5cc55dbe80419fc0#path:/kuhy_credit/web
@@ -412,6 +415,9 @@ packages:
   '@bcoe/v8-coverage@1.0.2':
     resolution: {integrity: sha512-6zABk/ECA/QYSCQ1NGiVwwbQerUCZ+TQbp64Q3AgmfNvurHH0j8TtXa1qbShXA6qqkpAj4V5W8pP6mLe1mcMqA==}
     engines: {node: '>=18'}
+
+  '@bruceblay/materia-ui-css@0.1.3':
+    resolution: {integrity: sha512-+obdnm/4oaTn+qtWK9ad1N+ueKfgHiEEL0c+lClZS7Jc0ysP/gnsVcegRQRBQqnlH19wd85ZpDkcckxn3RQs7A==}
 
   '@bruits/satteri-android-arm64@0.11.6':
     resolution: {integrity: sha512-9Cb6ZRDn29c0kluGA9urp/So/JnJOJJSf4J40xYLAIAj3GuqTNsCyquS4A1/yLuuHE2ngYJNnCylAQnDM3L9ow==}
@@ -3311,6 +3317,8 @@ snapshots:
       '@babel/helper-validator-identifier': 7.29.7
 
   '@bcoe/v8-coverage@1.0.2': {}
+
+  '@bruceblay/materia-ui-css@0.1.3': {}
 
   '@bruits/satteri-android-arm64@0.11.6':
     optional: true
