@@ -7,7 +7,7 @@ The site keeps a small, clean look, and it fits each screen size.
 Its build needs no keys.
 The site pulls the list of my code work live from the `GitHub REST API`.
 It draws the CV from `src/data/cv.json`.
-That same file draws my `LaTeX` CV.
+`public/cv.pdf` holds that same CV as a `PDF`.
 The browser works out how long I held each job.
 Each blog post keeps its text on disk in `markdown`.
 The build turns each post into a fixed `HTML` page.
