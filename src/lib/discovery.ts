@@ -57,6 +57,7 @@ export function llmsTxt(posts: readonly Post[]): string {
     "",
     `- [Home and CV](${absoluteUrl(mirrorPath("/"))}): who I am, experience, education, skills, volunteering and side projects`,
     `- [CV (PDF)](${absoluteUrl("/cv.pdf")}): the same CV as a printable PDF`,
+    `- [Apps](${absoluteUrl(mirrorPath("/apps"))}): what I build, running in the browser with no server`,
     `- [Blog](${absoluteUrl(mirrorPath("/blog"))}): every post, newest first`,
     "",
     "## Blog",

@@ -62,6 +62,16 @@ export function jsonLdFor(path: string): JsonLd {
       isPartOf: { "@id": SITE_ID },
     });
   }
+  if (path === "/apps") {
+    return graph(website, {
+      "@type": "CollectionPage",
+      "@id": absoluteUrl("/apps#apps"),
+      url: absoluteUrl("/apps"),
+      name: `Apps — ${SITE_TITLE}`,
+      author: { "@id": PERSON_ID },
+      isPartOf: { "@id": SITE_ID },
+    });
+  }
   const post = publishedPosts.find((entry) => `/blog/${entry.slug}` === path);
   if (post === undefined) {
     return graph(website, person);

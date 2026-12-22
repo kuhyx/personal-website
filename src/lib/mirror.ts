@@ -74,6 +74,19 @@ export function blogIndexMarkdown(posts: readonly Post[]): string {
   return ["# Blog", "", "Notes on the things I build.", "", ...items, ""].join("\n");
 }
 
+/** The apps page as markdown. The list itself is live, so this points at it. */
+export function appsMarkdown(): string {
+  return [
+    "# Apps",
+    "",
+    "The things I build, running in your browser on a computer or a phone. There is no account and no",
+    "server behind them: whatever you enter is saved in your browser only.",
+    "",
+    `The current list, as JSON: <${absoluteUrl("/apps/catalog.json")}>. An app opens at \`/apps/<name>/\`.`,
+    "",
+  ].join("\n");
+}
+
 /**
  * The mirror for one prerendered route.
  *
@@ -83,6 +96,9 @@ export function blogIndexMarkdown(posts: readonly Post[]): string {
 export function markdownFor(route: string): string {
   if (route === "/") {
     return `${cvMarkdown(cv)}\nThe blog: <${absoluteUrl(mirrorPath("/blog"))}>\n`;
+  }
+  if (route === "/apps") {
+    return appsMarkdown();
   }
   if (route === "/blog") {
     return blogIndexMarkdown(publishedPosts);

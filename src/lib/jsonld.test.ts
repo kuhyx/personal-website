@@ -22,6 +22,7 @@ describe("jsonLdFor", () => {
   });
 
   it("describes the blog index as a Blog", () => {
+    expect(types("/apps")).toEqual(["WebSite", "CollectionPage"]);
     expect(types("/blog")).toEqual(["WebSite", "Blog"]);
   });
 

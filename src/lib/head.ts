@@ -87,6 +87,15 @@ export function metaForPath(path: string): PageMeta {
       publishedAt: null,
     };
   }
+  if (path === "/apps") {
+    return {
+      title: `Apps — ${SITE_TITLE}`,
+      description: "The things I build, running in your browser. Your data stays on your device.",
+      path,
+      image: null,
+      publishedAt: null,
+    };
+  }
   const post = publishedPosts.find((entry) => `/blog/${entry.slug}` === path);
   if (post !== undefined) {
     return postMeta(post);
@@ -102,5 +111,5 @@ export function metaForPath(path: string): PageMeta {
 
 /** Every route the prerender step should emit an HTML file for. */
 export function prerenderRoutes(): string[] {
-  return ["/", "/blog", ...publishedPosts.map((post) => `/blog/${post.slug}`)];
+  return ["/", "/apps", "/blog", ...publishedPosts.map((post) => `/blog/${post.slug}`)];
 }

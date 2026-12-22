@@ -1,7 +1,7 @@
 import type { IconName } from "./icons";
 
-/** The two top-level sections the site nav links to. */
-export type NavItem = "/" | "/blog";
+/** The top-level sections the site nav links to. */
+export type NavItem = "/" | "/apps" | "/blog";
 
 /**
  * One nav link: where it goes, its glyph, its spoken-only label (textgate: the
@@ -24,6 +24,7 @@ export interface NavLink {
 export function navLinks(current: NavItem | null): NavLink[] {
   return [
     { href: "/", icon: "home", label: "Home", current: current === "/" },
+    { href: "/apps", icon: "apps", label: "Apps", current: current === "/apps" },
     { href: "/blog", icon: "blog", label: "Blog", current: current === "/blog" },
   ];
 }

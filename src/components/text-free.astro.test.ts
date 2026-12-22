@@ -3,6 +3,7 @@ import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { JSDOM } from "jsdom";
 import { cv } from "../data/cv";
 import NotFoundPage from "../pages/404.astro";
+import AppsPage from "../pages/apps/index.astro";
 import BlogPage from "../pages/blog/index.astro";
 import IndexPage from "../pages/index.astro";
 import { publishedPosts } from "../lib/posts";
@@ -37,6 +38,10 @@ const POST_CONTENT = publishedPosts.flatMap((post) => [post.meta.title, post.met
 describe("text-free pages", () => {
   it("home paints only CV content", async () => {
     expect(await words(IndexPage, CV_CONTENT)).toEqual([]);
+  });
+
+  it("the apps page paints nothing before its list loads", async () => {
+    expect(await words(AppsPage, [])).toEqual([]);
   });
 
   it("blog index paints only post content", async () => {

@@ -1,0 +1,27 @@
+---
+/**
+ * The browser versions of the repos. Ships as a spinner; `lib/apps.ts` lists
+ * `/apps/catalog.json` live. textgate: glyph headings, the apps' own names.
+ */
+import Icon from "./icon.astro";
+---
+
+<section class="blog apps" aria-labelledby="apps-heading">
+  <h1 id="apps-heading" aria-label="Apps"><Icon name="apps" /></h1>
+  <p class="sr-only">
+    The things I build, running in your browser on a computer or a phone. There is no account and no
+    server behind them: whatever you enter is saved in this browser only, and you can delete it here.
+  </p>
+  <div data-apps aria-busy="true">
+    <span class="spinner" role="progressbar" aria-label="Loading apps"></span>
+  </div>
+</section>
+
+<script>
+  import { browserStores, mountApps } from "../lib/apps";
+
+  const container = document.querySelector<HTMLElement>("[data-apps]");
+  if (container !== null) {
+    void mountApps(container, browserStores(window));
+  }
+</script>

@@ -106,6 +106,7 @@ describe("postMeta", () => {
 
 describe("metaForPath", () => {
   it("describes the blog index", () => {
+    expect(metaForPath("/apps").title).toBe(`Apps — ${SITE_TITLE}`);
     expect(metaForPath("/blog").title).toBe(`Blog — ${SITE_TITLE}`);
   });
 
@@ -124,8 +125,8 @@ describe("metaForPath", () => {
 describe("prerenderRoutes", () => {
   it("covers the landing page, the index, and every published post", () => {
     const routes = prerenderRoutes();
-    expect(routes.slice(0, 2)).toEqual(["/", "/blog"]);
-    expect(routes).toHaveLength(2 + publishedPosts.length);
+    expect(routes.slice(0, 2)).toEqual(["/", "/apps"]);
+    expect(routes).toHaveLength(3 + publishedPosts.length);
     for (const entry of publishedPosts) {
       expect(routes).toContain(`/blog/${entry.slug}`);
     }
