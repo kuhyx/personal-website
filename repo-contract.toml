@@ -6,3 +6,7 @@
 dist = "dist"
 build = "pnpm run build"
 install = "pnpm install --frozen-lockfile"
+
+# Browser version for kuhy.duckdns.org/apps (rules: ~/src/utils/site_app/CLAUDE.md).
+[site_app]
+skip = "this is the site that serves the apps"
