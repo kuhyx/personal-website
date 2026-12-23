@@ -4,7 +4,11 @@
  * The showcase is intentionally driven by a single unauthenticated REST call so
  * it stays live without a token and without exhausting the 60-requests/hour per
  * IP limit — we never fan out to per-repo endpoints (languages, commits, ...).
+ * That call names only a repo's main language; the others come from
+ * `data/repo-languages.json`, which `pnpm sync:languages` writes.
  */
+
+import repoLanguages from "../data/repo-languages.json";
 
 const GITHUB_USER = "kuhyx";
 const REPOS_URL = `https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&sort=pushed`;
@@ -48,7 +52,7 @@ interface GithubRepoRaw {
 export interface Project {
   readonly name: string;
   readonly description: string | null;
-  /** Languages used, most bytes first. Falls back to the primary language. */
+  /** Languages used, main one first. */
   readonly languages: readonly string[];
   readonly stars: number;
   readonly pushedAt: string;
@@ -67,44 +71,20 @@ function shouldShow(repo: GithubRepoRaw): boolean {
   return !repo.archived && !repo.fork;
 }
 
-/**
- * Fetch the full language breakdown for one repo, most-used first.
- * Returns an empty array on any failure (e.g. rate limiting) so the caller can
- * fall back to the repo's primary language.
- */
-async function fetchLanguages(name: string): Promise<string[]> {
-  try {
-    const response = await fetch(
-      `https://api.github.com/repos/${GITHUB_USER}/${name}/languages`,
-      { headers: { Accept: "application/vnd.github+json" } },
-    );
-    if (!response.ok) {
-      return [];
-    }
-    const data: unknown = await response.json();
-    if (typeof data !== "object" || data === null) {
-      return [];
-    }
-    return Object.entries(data as Record<string, number>)
-      .sort((a, b) => b[1] - a[1])
-      .map(([language]) => language);
-  } catch {
-    return [];
-  }
+const LANGUAGES: Readonly<Record<string, readonly string[]>> = repoLanguages;
+
+/** The live main language first, then the others on file. */
+function languagesOf({ name, language }: GithubRepoRaw): string[] {
+  const known = LANGUAGES[name] ?? [];
+  return language === null ? [...known] : [...new Set([language, ...known])];
 }
 
-function toProject(raw: GithubRepoRaw, languages: readonly string[]): Project {
-  const resolvedLanguages =
-    languages.length > 0
-      ? languages
-      : raw.language !== null
-        ? [raw.language]
-        : [];
+function toProject(raw: GithubRepoRaw): Project {
   return {
     name: raw.name,
     // textgate: only GitHub's own description shows; a repo with none shows none.
     description: raw.description,
-    languages: resolvedLanguages,
+    languages: languagesOf(raw),
     stars: raw.stargazers_count,
     pushedAt: raw.pushed_at,
     url: raw.html_url,
@@ -148,19 +128,14 @@ export async function fetchRepos(): Promise<Project[]> {
     throw new GithubError("http", "Unexpected response from GitHub.");
   }
 
-  const repos = (payload as GithubRepoRaw[]).filter(shouldShow);
-  // One extra call per shown repo to get its full language mix; each is
-  // independent and degrades to the primary language on failure.
-  return Promise.all(
-    repos.map(async (repo) => toProject(repo, await fetchLanguages(repo.name))),
-  );
+  return (payload as GithubRepoRaw[]).filter(shouldShow).map(toProject);
 }
 
 let shared: Promise<Project[]> | undefined;
 
 /**
- * The page's one {@link fetchRepos} call, for everything that draws projects.
- * It costs a request per repo, so a second fetch would use up the hourly limit.
+ * The page's one {@link fetchRepos} call, for everything that draws projects:
+ * a page load never asks GitHub more than once.
  */
 export function sharedRepos(): Promise<Project[]> {
   shared ??= fetchRepos();

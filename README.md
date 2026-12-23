@@ -6,6 +6,9 @@ My site shows my code work and my CV.
 The site keeps a small, clean look, and it fits each screen size.
 Its build needs no keys.
 The site pulls the list of my code work live from the `GitHub REST API`.
+Each page load asks `GitHub` just once, since it caps guests at 60 calls an hour.
+That answer names one language for each repo, so `src/data/repo-languages.json` holds the rest.
+Run `pnpm sync:languages` to renew that file.
 It draws the CV from `src/data/cv.json`.
 `public/cv.pdf` holds that same CV as a `PDF`.
 The browser works out how long I held each job.
@@ -223,6 +226,7 @@ You commit those files like each other change.
   - `sw.ts` and `sw-shell.ts` keep a copy of the page.
   - So the browser still shows `/admin` when the server is down.
 - `src/data/` holds `cv.json` (the text) and `cv.ts` (the view with types).
+  - `repo-languages.json` holds the languages of each repo.
 - `public/cv.pdf` holds the built CV, and the site lets you save it.
 
 ## My home server runs the site

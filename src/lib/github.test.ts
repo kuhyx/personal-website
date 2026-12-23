@@ -1,39 +1,19 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { fetchRepos, GithubError, sharedRepos } from "./github";
 
+vi.mock("../data/repo-languages.json", () => ({ default: { "screen-locker": ["Shell", "Python", "Dart"] } }));
+
 interface FetchResultOptions {
   readonly ok?: boolean;
   readonly status?: number;
   readonly json?: unknown;
-  // Per-repo languages endpoint behaviour.
-  readonly languages?: unknown;
-  readonly languagesOk?: boolean;
 }
 
 function mockFetch(options: FetchResultOptions): void {
-  const {
-    ok = true,
-    status = 200,
-    json = [],
-    languages = {},
-    languagesOk = true,
-  } = options;
+  const { ok = true, status = 200, json = [] } = options;
   vi.stubGlobal(
     "fetch",
-    vi.fn((url: string) => {
-      if (url.includes("/languages")) {
-        return Promise.resolve({
-          ok: languagesOk,
-          status: languagesOk ? 200 : 403,
-          json: () => Promise.resolve(languages),
-        } as Response);
-      }
-      return Promise.resolve({
-        ok,
-        status,
-        json: () => Promise.resolve(json),
-      } as Response);
-    }),
+    vi.fn(() => Promise.resolve({ ok, status, json: () => Promise.resolve(json) } as Response)),
   );
 }
 
@@ -58,14 +38,14 @@ afterEach(() => {
 });
 
 describe("fetchRepos", () => {
-  it("maps repositories to projects with a language breakdown", async () => {
-    mockFetch({ json: [rawRepo()], languages: { Python: 200, Shell: 100 } });
+  it("maps repositories to projects, live main language before the ones on file", async () => {
+    mockFetch({ json: [rawRepo()] });
     const projects = await fetchRepos();
     expect(projects).toEqual([
       {
         name: "screen-locker",
         description: "Locks the screen for workouts.",
-        languages: ["Python", "Shell"],
+        languages: ["Python", "Shell", "Dart"],
         stars: 3,
         pushedAt: "2026-06-01T00:00:00Z",
         url: "https://github.com/kuhyx/screen-locker",
@@ -75,40 +55,14 @@ describe("fetchRepos", () => {
     ]);
   });
 
-  it("falls back to the primary language when the languages call fails", async () => {
-    mockFetch({ json: [rawRepo()], languagesOk: false });
-    const [project] = await fetchRepos();
-    expect(project?.languages).toEqual(["Python"]);
+  it("shows just the main language of a repo that is not on file, or none", async () => {
+    mockFetch({ json: [rawRepo({ name: "new" }), rawRepo({ name: "empty", language: null })] });
+    expect((await fetchRepos()).map(({ languages }) => languages)).toEqual([["Python"], []]);
   });
 
-  it("falls back when the languages payload is not an object", async () => {
-    mockFetch({ json: [rawRepo()], languages: "nope" });
-    const [project] = await fetchRepos();
-    expect(project?.languages).toEqual(["Python"]);
-  });
-
-  it("falls back to the primary language when the languages request throws", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn((url: string) => {
-        if (url.includes("/languages")) {
-          return Promise.reject(new Error("boom"));
-        }
-        return Promise.resolve({
-          ok: true,
-          status: 200,
-          json: () => Promise.resolve([rawRepo()]),
-        } as Response);
-      }),
-    );
-    const [project] = await fetchRepos();
-    expect(project?.languages).toEqual(["Python"]);
-  });
-
-  it("has no languages when the repo has neither a mix nor a primary", async () => {
-    mockFetch({ json: [rawRepo({ language: null })], languages: {} });
-    const [project] = await fetchRepos();
-    expect(project?.languages).toEqual([]);
+  it("uses the file alone when GitHub names no main language", async () => {
+    mockFetch({ json: [rawRepo({ language: null })] });
+    expect((await fetchRepos())[0]?.languages).toEqual(["Shell", "Python", "Dart"]);
   });
 
   it("keeps a real homepage and defaults missing topics", async () => {
@@ -191,10 +145,10 @@ describe("fetchRepos", () => {
 });
 
 describe("sharedRepos", () => {
-  it("asks GitHub once, however many parts of the page want the list", async () => {
-    mockFetch({ json: [rawRepo()], languages: { Python: 1 } });
+  it("asks GitHub once, however many repos there are and parts of the page want them", async () => {
+    mockFetch({ json: [rawRepo(), rawRepo({ name: "second" }), rawRepo({ name: "third" })] });
     const [first, second] = await Promise.all([sharedRepos(), sharedRepos()]);
     expect(second).toBe(first);
-    expect(fetch).toHaveBeenCalledTimes(2); // the list, and that repo's languages
+    expect(fetch).toHaveBeenCalledTimes(1);
   });
 });

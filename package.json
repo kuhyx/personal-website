@@ -11,6 +11,7 @@
     "admin": "node dist-admin/admin.js",
     "lint:blog": "node scripts/lint-blog.mjs",
     "sync:logos": "node scripts/sync-logos.ts",
+    "sync:languages": "node scripts/sync-languages.ts",
     "lint": "node scripts/lint-blog.mjs && astro sync && tsc --noEmit && eslint src && astro check",
     "preview": "astro preview",
     "test": "vitest run",
