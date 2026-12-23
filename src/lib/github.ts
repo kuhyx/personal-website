@@ -155,3 +155,14 @@ export async function fetchRepos(): Promise<Project[]> {
     repos.map(async (repo) => toProject(repo, await fetchLanguages(repo.name))),
   );
 }
+
+let shared: Promise<Project[]> | undefined;
+
+/**
+ * The page's one {@link fetchRepos} call, for everything that draws projects.
+ * It costs a request per repo, so a second fetch would use up the hourly limit.
+ */
+export function sharedRepos(): Promise<Project[]> {
+  shared ??= fetchRepos();
+  return shared;
+}

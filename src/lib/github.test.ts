@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
-import { fetchRepos, GithubError } from "./github";
+import { fetchRepos, GithubError, sharedRepos } from "./github";
 
 interface FetchResultOptions {
   readonly ok?: boolean;
@@ -187,5 +187,14 @@ describe("fetchRepos", () => {
     expect(error).toBeInstanceOf(Error);
     expect(error.kind).toBe("network");
     expect(error.name).toBe("GithubError");
+  });
+});
+
+describe("sharedRepos", () => {
+  it("asks GitHub once, however many parts of the page want the list", async () => {
+    mockFetch({ json: [rawRepo()], languages: { Python: 1 } });
+    const [first, second] = await Promise.all([sharedRepos(), sharedRepos()]);
+    expect(second).toBe(first);
+    expect(fetch).toHaveBeenCalledTimes(2); // the list, and that repo's languages
   });
 });

@@ -44,6 +44,23 @@ pnpm build      # this command runs `blog lint`, `astro check`, and `astro build
 But just the `Caddy` config treats a lost path the right way.
 It sends back `404.html` with a real 404 code.
 
+## The site dresses up for Christmas
+
+From December 24 to January 6, the site puts on a small show.
+The browser checks the date on the Polish clock, so I never switch it on by hand.
+
+- Light snow falls and piles up on the cards, and the cursor brushes it off.
+- The logo wears a red hat.
+- The page grows dark at dusk, and a star comes out at sunset in Warsaw.
+- A click on the star opens a tree that holds each of my repos.
+- Just after midnight on Christmas Eve, the animals walk by and talk for an hour.
+- The hidden game menu turns red and green.
+- The 404 page lays a table with one free plate.
+
+The snowflake at the bottom left turns it all off at once.
+The browser keeps that choice, and one more click brings the show back.
+Add `?christmas=2026-12-24T16:00` to a link, and the page shows that hour on any day.
+
 ## You write a post like this
 
 Each post gets one folder in `src/content/blog/`.
@@ -172,6 +189,7 @@ You commit those files like each other change.
   - The files `frontmatter.ts`, `post-schema.ts`, `posts.ts`, and `markdown-images.ts` load the posts.
   - `head.ts` writes the `meta` tags for each page.
   - `nav.ts` holds the `nav` code.
+  - `christmas/` holds the Christmas show, and `season.ts` in there sets its dates.
   - `site.ts` holds the public root `URL`.
   - `rehype-highlight-lite.ts` and `rehype-external-links.ts` shape the `markdown`.
   - A few files write the text for bots (`AgentReady`).
@@ -189,6 +207,7 @@ You commit those files like each other change.
 - `src/components/` holds the `.astro` parts.
   - It holds `hero`, `projects`, `markup`, `cv-section`, `experience-item`, and `site-nav`.
   - It holds `home`, `blog-index`, `post-page`, `post-body`, `post-meta`, and `not-found`.
+  - `christmas.astro` holds the snowflake switch.
 - `src/content/blog/` holds the posts.
 - `src/admin/server/` holds the code of the editor's server.
   - `handler.ts` holds each route in one pure `function`.

@@ -5,6 +5,9 @@
  * to the blog; the old sentences are spoken-only labels. The `.sr-only` line
  * is for screen readers and agents: AgentReady (AR-READ-02) wants a 404 page
  * that says what happened in text, and nothing paints it.
+ *
+ * The template is for the Christmas event (`lib/christmas/event.ts`): a Polish
+ * Christmas Eve table always has one empty plate, for an unexpected guest.
  */
 import Icon from "./icon.astro";
 ---
@@ -12,6 +15,47 @@ import Icon from "./icon.astro";
 <section class="post not-found">
   <h1 aria-label="Not found"><Icon name="notFound" /> 404</h1>
   <p class="sr-only">Nothing lives at this address. It may have moved, or never existed.</p>
+  <template id="xmas-table">
+    <svg viewBox="0 0 540 250" role="img" aria-label="A Christmas Eve table with an empty plate kept for you">
+      <path fill="#6b4a2f" d="M60 170h18v78H60zM462 170h18v78h-18z"></path>
+      <path fill="#d8b45a" d="M22 128L8 142l22-6-10 14 24-12 2 14 14-14 440-2 10 14 4-14 20 10-10-14 18 4-16-12z"></path>
+      <path fill="#f4f1ec" d="M30 120h480l18 78q-22 14-44 0t-44 0-44 0-44 0-44 0-44 0-44 0-44 0-44 0-44 0-36 0z"></path>
+      <path fill="#dcd6cd" d="M30 120h480l3 12H27z"></path>
+      <path fill="#c8202f" d="M25 176l3-10h484l3 10z"></path>
+
+      <g fill="none" stroke="#a7a29b" stroke-width="3" stroke-linecap="round">
+        <path d="M196 106v12M344 106v12"></path>
+      </g>
+
+      <!-- barszcz with uszka, and a carp: the places already taken -->
+      <ellipse cx="104" cy="116" rx="54" ry="11" fill="#fff" stroke="#c9c3ba" stroke-width="2"></ellipse>
+      <path d="M66 98h76q-4 22-38 22T66 98z" fill="#e9e4dc"></path>
+      <ellipse cx="104" cy="98" rx="38" ry="8" fill="#9c1531"></ellipse>
+      <path d="M88 97q6-9 12 0zM108 99q6-9 12 0z" fill="#f0d9a8"></path>
+      <g fill="none" stroke="#b9b4ad" stroke-width="3" stroke-linecap="round" opacity="0.7">
+        <path d="M92 82q-6-8 0-16t0-16M114 82q-6-8 0-16t0-16"></path>
+      </g>
+      <ellipse cx="436" cy="116" rx="60" ry="11" fill="#fff" stroke="#c9c3ba" stroke-width="2"></ellipse>
+      <path d="M392 108q34-24 68-4l20-12-4 16 4 12-20-6q-34 12-68-6z" fill="#c98a3c"></path>
+      <circle cx="406" cy="106" r="2.5" fill="#3a2a1a"></circle>
+      <path d="M426 98q6 8 0 15M438 98q6 8 0 15" fill="none" stroke="#8f5c20" stroke-width="2"></path>
+
+      <!-- candles either side of the empty place -->
+      <path fill="#c8202f" d="M189 58h14v52h-14zM337 58h14v52h-14z"></path>
+      <path class="xmas-table__flame" fill="#ffc445" d="M196 34q10 13 0 22-10-9 0-22z"></path>
+      <path class="xmas-table__flame" fill="#ffc445" d="M344 34q10 13 0 22-10-9 0-22z"></path>
+      <ellipse cx="196" cy="112" rx="16" ry="5" fill="#2f7a4a"></ellipse>
+      <ellipse cx="344" cy="112" rx="16" ry="5" fill="#2f7a4a"></ellipse>
+
+      <!-- the empty plate, with its cutlery -->
+      <ellipse cx="270" cy="138" rx="66" ry="17" fill="#fff" stroke="#b8862e" stroke-width="3"></ellipse>
+      <ellipse cx="270" cy="136" rx="42" ry="9" fill="#efeae3"></ellipse>
+      <g fill="none" stroke="#8f8a84" stroke-width="4" stroke-linecap="round">
+        <path d="M190 150l6-22M184 128l-1 7q5 5 13 2l3-7M192 127l-2 8"></path>
+        <path d="M350 150l-6-24"></path>
+      </g>
+    </svg>
+  </template>
   <p class="not-found__links">
     <a href="/" aria-label="Go to the home page"><Icon name="home" /></a>
     <a href="/blog" aria-label="Read the blog"><Icon name="blog" /></a>

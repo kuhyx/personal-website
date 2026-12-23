@@ -15,10 +15,11 @@ import Icon from "./icon.astro";
 </section>
 
 <script>
+  import { sharedRepos } from "../lib/github";
   import { mountProjects } from "../lib/projects";
 
   const container = document.querySelector<HTMLElement>("[data-projects]");
   if (container !== null) {
-    void mountProjects(container);
+    void mountProjects(container, sharedRepos);
   }
 </script>

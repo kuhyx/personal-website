@@ -8,6 +8,7 @@
  */
 import "@kuhyx/web-ui/tokens.css";
 import "../styles/index.css";
+import Christmas from "../components/christmas.astro";
 import Ff7Menu from "../components/ff7-menu.astro";
 import SiteNav from "../components/site-nav.astro";
 import { headFor } from "../lib/agent-head";
@@ -44,6 +45,7 @@ const { path, current } = Astro.props;
       </footer>
     </main>
     <Ff7Menu />
+    <Christmas />
     <script>
       import "@kuhyx/kuhy-credit";
     </script>
