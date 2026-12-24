@@ -20,27 +20,30 @@ body {
 
   html[data-sky="dusk"] {
     --bg: color-mix(in srgb, #f6f4f3, #d6cbdc var(--xmas-dark));
-    --card: color-mix(in srgb, #fcfbfb, #e2d9e6 var(--xmas-dark));
+    --surface-1: color-mix(in srgb, #fcfbfb, #e2d9e6 var(--xmas-dark));
     --border: color-mix(in srgb, #e0dad7, #bfb2c8 var(--xmas-dark));
-    --muted: color-mix(in srgb, #70625b, #4d4253 var(--xmas-dark));
+    --text-muted: color-mix(in srgb, #70625b, #4d4253 var(--xmas-dark));
     --accent: color-mix(in srgb, #b8862e, #7d5510 var(--xmas-dark));
+    --accent-text: var(--accent);
   }
 }
 
 @media (prefers-color-scheme: dark) {
   html[data-sky="dusk"] {
     --bg: color-mix(in srgb, #211d1b, #12182c var(--xmas-dark));
-    --card: color-mix(in srgb, #2b2624, #1b2340 var(--xmas-dark));
+    --surface-1: color-mix(in srgb, #2b2624, #1b2340 var(--xmas-dark));
   }
 }
 
 html[data-sky="night"] {
   --bg: #12182c;
-  --fg: #eceae9;
-  --muted: #a9adc2;
+  --text: #eceae9;
+  --text-muted: #a9adc2;
   --border: #37405f;
-  --card: #1b2340;
+  --surface-1: #1b2340;
+  --surface-2: #27304f;
   --accent: #d9a441;
+  --accent-text: #d9a441;
 }
 
 /* A starry strip at the top, faded in with the night. Negative z-index: it
