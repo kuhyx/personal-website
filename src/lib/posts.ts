@@ -3,7 +3,7 @@
  *
  * One directory per post so images sit next to the prose they belong to. The
  * markdown file is named `DOCS-index.md` because the shared markdown-naming
- * gate (`scripts/check_md_naming.sh`, enforced repo-wide in CI) only permits
+ * gate (`scripts/check_md_naming.sh`, enforced repo-wide by the night run) only permits
  * README / CLAUDE* / DOCS* / TODO* basenames.
  *
  * The slug is the *directory* name and the date lives in frontmatter, so

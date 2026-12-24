@@ -92,7 +92,7 @@ src/content/blog/why-i-built-todo/
 
 The post needs the `DOCS-` start on its name.
 `scripts/check_md_naming.sh` checks the names of `.md` files.
-The `md-naming` `CI` job checks them too, and it scans the whole tree.
+The night run on the PC checks the names in the whole tree.
 Both checks pass the base names `README`, `CLAUDE*`, `DOCS*`, and `TODO*`, and no more.
 That gate keeps one mark for `TODO` files, the mark that drops a task.
 A post must not hold that mark.
