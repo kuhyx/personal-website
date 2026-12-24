@@ -4,7 +4,8 @@
 
 [agent_ready]
 dist = "dist"
-build = "pnpm run build"
+# `pnpm run build` without its `astro check`, which takes about 20 s: CI runs that.
+build = "node scripts/lint-blog.mjs && node_modules/.bin/astro build"
 install = "pnpm install --frozen-lockfile"
 
 # Browser version for kuhy.duckdns.org/apps (rules: ~/src/utils/site_app/CLAUDE.md).
