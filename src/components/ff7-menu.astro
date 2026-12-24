@@ -32,7 +32,7 @@ const COMMANDS = [
 ] as const;
 ---
 
-<template id="ff7-menu-template">
+<template id="ff7-menu-template" data-lazy>
   <dialog class="ff7-menu mako-root" aria-label="Final Fantasy VII menu">
     <div class="ff7-grid">
       <div class="mako-window ff7-main">
@@ -162,6 +162,14 @@ const COMMANDS = [
       sheet.dataset.materia = "";
       sheet.textContent = css;
       document.head.append(sheet);
+    }
+    // The build keeps the menu out of the page, in a file of its own.
+    const file = template.dataset.lazy;
+    if (file) {
+      const response = await fetch(file);
+      if (!response.ok) { open = false; return; }
+      template.innerHTML = await response.text();
+      delete template.dataset.lazy;
     }
     const dialog = template.content.firstElementChild?.cloneNode(true);
     if (!(dialog instanceof HTMLDialogElement)) return;

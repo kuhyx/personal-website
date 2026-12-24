@@ -7,7 +7,6 @@ import {
   FAVICON_SVG,
   LOGO_OG,
   LOGO_SOURCE,
-  LOGO_SVG,
   OG_SIZE,
   PNG_SIZES,
   assetPath,
@@ -61,7 +60,6 @@ describe("the logo", () => {
   it("serves every file under /logo/, which robots.txt leaves open", () => {
     expect(assetPath("32.png")).toBe("/logo/32.png");
     expect(publicFile("32.png")).toBe("public/logo/32.png");
-    expect(LOGO_SVG).toBe("/logo/logo.svg");
     expect(LOGO_OG).toBe("/logo/og.png");
     expect(FAVICON_SVG).toBe("/logo/favicon.svg");
     expect(PNG_SIZES).toEqual([16, 32, 64, 180, 512]);

@@ -131,13 +131,14 @@ export async function fetchRepos(): Promise<Project[]> {
   return (payload as GithubRepoRaw[]).filter(shouldShow).map(toProject);
 }
 
-let shared: Promise<Project[]> | undefined;
+/** On the page, not in this module: the inlined script and the lazy Christmas chunk each hold a copy of this file. */
+const page = globalThis as { kuhyRepos?: Promise<Project[]> };
 
 /**
  * The page's one {@link fetchRepos} call, for everything that draws projects:
  * a page load never asks GitHub more than once.
  */
 export function sharedRepos(): Promise<Project[]> {
-  shared ??= fetchRepos();
-  return shared;
+  page.kuhyRepos ??= fetchRepos();
+  return page.kuhyRepos;
 }

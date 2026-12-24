@@ -11,7 +11,8 @@
  */
 
 import { fetchRepos, type Project } from "./github";
-import { iconElement, type IconName } from "./icons";
+import * as glyphs from "./glyphs";
+import { iconElement } from "./icons";
 
 /** How many languages a card lists before it stops. */
 const MAX_LANGUAGES = 6;
@@ -60,7 +61,7 @@ function spoken(doc: Document, text: string): HTMLSpanElement {
  * and error states). A span, not `aria-label`: a paragraph takes no name, and
  * an alert announces its contents.
  */
-function glyphLine(doc: Document, icon: IconName, label: string, className: string): HTMLParagraphElement {
+function glyphLine(doc: Document, icon: string, label: string, className: string): HTMLParagraphElement {
   const line = element(doc, "p", undefined, className);
   line.append(iconElement(doc, icon), spoken(doc, label));
   return line;
@@ -87,7 +88,7 @@ export function projectCard(doc: Document, project: Project): HTMLElement {
   const meta = element(doc, "dl", undefined, "project-card__meta");
   const updated = element(doc, "div");
   const term = element(doc, "dt");
-  term.append(iconElement(doc, "updated"), spoken(doc, "Updated"));
+  term.append(iconElement(doc, glyphs.updated), spoken(doc, "Updated"));
   updated.append(term, element(doc, "dd", formatMonthYear(project.pushedAt)));
   meta.append(updated);
   card.append(meta);
@@ -97,7 +98,7 @@ export function projectCard(doc: Document, project: Project): HTMLElement {
   if (project.homepage !== null) {
     const live = externalLink(doc, project.homepage, "", "project-card__homepage");
     live.setAttribute("aria-label", "Live site");
-    live.append(iconElement(doc, "external"));
+    live.append(iconElement(doc, glyphs.external));
     card.append(live);
   }
   return card;
@@ -108,7 +109,7 @@ export function renderProjects(container: HTMLElement, projects: readonly Projec
   const doc = container.ownerDocument;
   container.removeAttribute("aria-busy");
   if (projects.length === 0) {
-    container.replaceChildren(glyphLine(doc, "empty", "No projects to show.", "projects__state"));
+    container.replaceChildren(glyphLine(doc, glyphs.empty, "No projects to show.", "projects__state"));
     return;
   }
   const grid = element(doc, "div", undefined, "projects__grid");
@@ -118,7 +119,7 @@ export function renderProjects(container: HTMLElement, projects: readonly Projec
 
 /** Replace `container`'s contents with an alert glyph that speaks `message`. */
 export function renderError(container: HTMLElement, message: string): void {
-  const alert = glyphLine(container.ownerDocument, "error", message, "projects__state projects__state--error");
+  const alert = glyphLine(container.ownerDocument, glyphs.error, message, "projects__state projects__state--error");
   alert.setAttribute("role", "alert");
   container.removeAttribute("aria-busy");
   container.replaceChildren(alert);

@@ -6,7 +6,7 @@ import { withHat } from "./hat";
 import { hang, openTree, rowSizes } from "./tree";
 
 const ICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"></svg>';
-const PAGE = `<nav class="site-nav"><img class="site-nav__mark"></nav>
+const PAGE = `<nav class="site-nav"><svg class="site-nav__mark"></svg></nav>
   <header class="hero"><h1></h1></header><h2 id="projects-heading"></h2><article class="project-card"></article>
   <template id="xmas-table"><svg></svg></template>`;
 const repo = (name: string, language: string): Project => ({

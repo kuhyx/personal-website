@@ -10,7 +10,8 @@
  * link's description, spoken and shown on hover.
  */
 
-import { iconElement, type IconName } from "./icons";
+import * as glyphs from "./glyphs";
+import { iconElement } from "./icons";
 
 /** One entry of `/apps/catalog.json`. */
 export interface CatalogApp {
@@ -35,9 +36,9 @@ const CATALOG_URL = "/apps/catalog.json";
 /** How long a clear button stays armed after its first tap. */
 export const ARMED_MS = 4000;
 
-const SECTIONS: readonly { kind: CatalogApp["kind"]; icon: IconName; label: string }[] = [
-  { kind: "tool", icon: "tools", label: "Tools" },
-  { kind: "game", icon: "games", label: "Games" },
+const SECTIONS: readonly { kind: CatalogApp["kind"]; icon: string; label: string }[] = [
+  { kind: "tool", icon: glyphs.tools, label: "Tools" },
+  { kind: "game", icon: glyphs.games, label: "Games" },
 ];
 
 /** This page's own stores. */
@@ -132,7 +133,7 @@ export async function clearData(stores: Stores, name: string): Promise<void> {
   }
 }
 
-function setGlyph(button: HTMLButtonElement, icon: IconName, label: string): void {
+function setGlyph(button: HTMLButtonElement, icon: string, label: string): void {
   button.replaceChildren(iconElement(button.ownerDocument, icon));
   button.setAttribute("aria-label", label);
   button.title = label;
@@ -145,14 +146,14 @@ function clearButton(doc: Document, app: CatalogApp, stores: Stores): HTMLButton
   button.className = "app-card__clear";
   const rest = (): void => {
     delete button.dataset.armed;
-    setGlyph(button, "clear", `Delete what I saved in ${app.title}`);
+    setGlyph(button, glyphs.clear, `Delete what I saved in ${app.title}`);
   };
   rest();
   button.addEventListener("blur", rest);
   button.addEventListener("click", () => {
     if (button.dataset.armed === undefined) {
       button.dataset.armed = "";
-      setGlyph(button, "error", `Tap again to delete everything you saved in ${app.title}`);
+      setGlyph(button, glyphs.error, `Tap again to delete everything you saved in ${app.title}`);
       setTimeout(rest, ARMED_MS);
       return;
     }
@@ -184,7 +185,7 @@ export async function appCard(doc: Document, app: CatalogApp, stores: Stores): P
   return card;
 }
 
-function state(doc: Document, icon: IconName, label: string, role?: string): HTMLParagraphElement {
+function state(doc: Document, icon: string, label: string, role?: string): HTMLParagraphElement {
   const line = doc.createElement("p");
   line.className = "projects__state";
   const spoken = doc.createElement("span");
@@ -235,10 +236,10 @@ export async function mountApps(
     const apps = await load();
     const parts = await Promise.all(SECTIONS.map((entry) => section(doc, entry, apps, stores)));
     const shown = parts.filter((part) => part !== null);
-    container.replaceChildren(...(shown.length > 0 ? shown : [state(doc, "empty", "No apps yet.")]));
+    container.replaceChildren(...(shown.length > 0 ? shown : [state(doc, glyphs.empty, "No apps yet.")]));
   } catch (error: unknown) {
     const message = error instanceof Error ? error.message : "The app list did not load.";
-    container.replaceChildren(state(doc, "error", message, "alert"));
+    container.replaceChildren(state(doc, glyphs.error, message, "alert"));
   }
   container.removeAttribute("aria-busy");
 }

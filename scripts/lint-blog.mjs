@@ -16,7 +16,7 @@
 //   - accent used as text below 4.5:1 -- the palette is shared across repos and
 //     frozen, so this is reported rather than blocking the build
 //
-// Usage: node scripts/lint-blog.mjs [blog-dir] [css-file]
+// Usage: node scripts/lint-blog.mjs [blog-dir] [css-file...]
 //   (run by `pnpm lint:blog`, `pnpm lint` and `pnpm build`)
 // ============================================================================
 
@@ -26,7 +26,8 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const BLOG_DIR = process.argv[2] ?? join(ROOT, "src/content/blog");
-const CSS_FILE = process.argv[3] ?? join(ROOT, "src/styles/index.css");
+// The colours are in index.css, which every page has; the post rules in blog.css.
+const CSS_FILES = process.argv.length > 3 ? process.argv.slice(3) : ["index.css", "blog.css"].map((name) => join(ROOT, "src/styles", name));
 
 const MAX_CODE_COLUMNS = 80;
 const MAX_INTRO_SENTENCES = 3;
@@ -168,7 +169,7 @@ function contrast(a, b) {
 }
 
 function lintStylesheet(css) {
-  const label = relative(ROOT, CSS_FILE);
+  const label = CSS_FILES.map((file) => relative(ROOT, file)).join(" + ");
   if (!/\.prose\s+img\s*\{[^}]*max-width\s*:\s*100%/.test(css)) {
     errors.push(`${label}: missing \`.prose img { max-width: 100% }\` (wide images force sideways scrolling)`);
   }
@@ -206,7 +207,7 @@ function lintStylesheet(css) {
 
 const posts = [...markdownFiles(BLOG_DIR)];
 for (const post of posts) lintPost(post);
-lintStylesheet(readFileSync(CSS_FILE, "utf8"));
+lintStylesheet(CSS_FILES.map((file) => readFileSync(file, "utf8")).join("\n"));
 
 for (const w of warnings) console.warn(`warn  ${w}`);
 for (const e of errors) console.error(`ERROR ${e}`);

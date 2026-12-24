@@ -1,6 +1,7 @@
 ---
 /** Top-level navigation between the landing page, the apps and the blog, led by the logo. */
-import { LOGO_SVG } from "../lib/logo";
+import logo from "../../public/logo/logo.svg?raw";
+import { inlineMark } from "../lib/logo";
 import { navLinks, type NavItem } from "../lib/nav";
 import Icon from "./icon.astro";
 
@@ -12,7 +13,7 @@ const links = navLinks(Astro.props.current);
 ---
 
 <nav class="site-nav" aria-label="Site">
-  <img class="site-nav__mark" src={LOGO_SVG} width="28" height="28" alt="" />
+  <Fragment set:html={inlineMark(logo)} />
   {
     links.map((link) => (
       <a

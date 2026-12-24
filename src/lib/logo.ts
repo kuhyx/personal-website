@@ -47,8 +47,17 @@ export function masterFor(size: number): "favicon.svg" | "logo.svg" {
   return size <= TAB_ICON_MAX ? "favicon.svg" : "logo.svg";
 }
 
-/** The round-safe vector mark: the header mark. */
-export const LOGO_SVG = assetPath("logo.svg");
+/**
+ * The header mark, `logo.svg`, as markup, so the page needs no request for it.
+ * Whole units are enough: at 28 px, half a unit of the 512 is 0.03 px.
+ */
+export function inlineMark(svg: string): string {
+  return svg
+    .replace(/ width="512" height="512"/, ' class="site-nav__mark" width="28" height="28" aria-hidden="true"')
+    .replace(' id="field"', "")
+    .replace(/\d+\.\d+/g, (number) => String(Math.round(Number(number))))
+    .replace(/\s*\n\s*/g, "");
+}
 
 /** The square-fitted vector mark: the SVG tab icon. */
 export const FAVICON_SVG = assetPath("favicon.svg");

@@ -210,7 +210,9 @@ describe("the picked logo", () => {
 
   it("is the first thing in the nav, as a decorative mark", async () => {
     const nav = (await render(IndexPage)).split('<nav class="site-nav"')[1]?.split("</nav>")[0] ?? "";
-    expect(nav).toMatch(/^[^<]*<img class="site-nav__mark" src="\/logo\/logo\.svg" width="28" height="28" alt="">/);
+    expect(nav).toMatch(/^[^<]*<svg [^>]*class="site-nav__mark" width="28" height="28" aria-hidden="true">/);
+    // In the page itself, in whole units: no request, and no bytes no eye can see.
+    expect(nav.split("</svg>")[0]).not.toMatch(/\d\.\d|id=/);
   });
 
   it("is the og:image of the home page", async () => {
