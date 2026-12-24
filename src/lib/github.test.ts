@@ -98,7 +98,7 @@ describe("fetchRepos", () => {
   });
 
   it("excludes blocklisted repos even when not archived", async () => {
-    mockFetch({ json: [rawRepo({ name: "testsAndMisc-archive" })] });
+    mockFetch({ json: [rawRepo({ name: "testsAndMisc-archive" }), rawRepo({ name: "ksiegowosc" })] });
     expect(await fetchRepos()).toEqual([]);
   });
 
