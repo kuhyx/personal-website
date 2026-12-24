@@ -246,3 +246,59 @@
 .post__back {
   font-size: 1.5rem;
 }
+
+/* Wide screens: posts side by side in the list; a post in columns as tall as
+   the window. A short post fits without scrolling, a long one goes on in the
+   next row of columns, so nobody scrolls back up to read on. Browsers without
+   column rows keep the single column, centred. */
+@media (min-width: 75rem) {
+  .blog__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(34rem, 1fr));
+    column-gap: var(--space-6);
+  }
+
+  .post {
+    flex: 1;
+    width: 100%;
+    max-width: 34rem;
+    margin-inline: auto;
+  }
+
+  /* Centred: the Christmas switch sits in the bottom left corner. */
+  .post__back {
+    margin: var(--space-3) 0 0;
+    text-align: center;
+  }
+
+  /* The credit shares the row of the back arrow. */
+  .post + .site-footer {
+    align-self: flex-end;
+    margin-top: -2rem;
+  }
+
+  @supports (column-wrap: wrap) {
+    .post {
+      max-width: none;
+    }
+
+    .prose {
+      max-width: none;
+      margin-top: var(--space-3);
+      columns: 34rem;
+      column-gap: var(--space-6);
+      column-height: max(24rem, 100vh - 16rem);
+      column-wrap: wrap;
+      row-gap: var(--space-6);
+    }
+
+    .prose :is(h2, h3) {
+      margin-top: var(--space-4);
+      break-after: avoid;
+    }
+
+    .prose :is(pre, table, blockquote, img) {
+      break-inside: avoid;
+    }
+  }
+}

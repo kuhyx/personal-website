@@ -206,3 +206,40 @@ h2 {
   justify-content: flex-end;
   padding-block: var(--space-lg, 24px);
 }
+
+/* --- Wide screens -----------------------------------------------------------
+   From 75rem up a page takes the whole width, and is built to fit a maximised
+   browser on a Full HD monitor (about 1920 x 945) without scrolling. Each
+   page's own stylesheet does its part under the same query; below it, the
+   phone and tablet layout above is untouched. */
+@media (min-width: 75rem) {
+  .page {
+    display: flex;
+    flex-direction: column;
+    max-width: 120rem;
+    min-height: 100vh;
+    padding: var(--space-3) var(--space-5);
+  }
+
+  .page > section {
+    margin-top: 0;
+  }
+
+  .site-nav {
+    margin-bottom: var(--space-3);
+  }
+
+  .site-footer {
+    margin-top: auto;
+    padding-block: 0;
+  }
+
+  .page > .not-found {
+    width: 34rem;
+    margin: auto;
+  }
+
+  .not-found > * {
+    justify-content: center;
+  }
+}

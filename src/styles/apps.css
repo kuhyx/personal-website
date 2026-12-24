@@ -60,3 +60,37 @@
   background: var(--accent);
   color: var(--on-fill);
 }
+
+/* Wide screens: tools and games share one grid, each kind led by its glyph as
+   a tile, so every app is on screen at once. */
+@media (min-width: 75rem) {
+  [data-apps] {
+    display: grid;
+    gap: var(--space-3);
+    grid-template-columns: repeat(auto-fill, minmax(7.25rem, 1fr));
+  }
+
+  [data-apps] section,
+  .apps__grid {
+    display: contents;
+  }
+
+  [data-apps] h2,
+  .app-card img {
+    aspect-ratio: 2 / 3;
+  }
+
+  [data-apps] h2 {
+    display: grid;
+    place-items: center;
+    align-self: start;
+    margin: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    font-size: 2.5rem;
+  }
+
+  .app-card h3 {
+    font-size: 0.8125rem;
+  }
+}

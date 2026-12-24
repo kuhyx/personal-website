@@ -255,3 +255,47 @@
   align-items: center;
   justify-content: center;
 }
+
+/* Wide screens: the intro in one row, then projects and CV side by side.
+   `main.page`, as index.css comes later in the bundle and lays out `.page`. */
+@media (min-width: 75rem) {
+  main.page {
+    display: grid;
+    grid-template: auto auto minmax(0, 1fr) auto / minmax(0, 5fr) minmax(0, 3fr);
+    column-gap: var(--space-5);
+  }
+
+  .site-nav,
+  .hero,
+  .site-footer {
+    grid-column: 1 / -1;
+  }
+
+  .hero {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    margin-bottom: var(--space-3);
+  }
+
+  .hero__summary {
+    flex: 1;
+    max-width: none;
+    margin: 0;
+  }
+}
+
+/* Tall enough too: the page is exactly the window, and each half scrolls. */
+@media (min-width: 75rem) and (min-height: 45rem) {
+  main.page {
+    height: 100vh;
+  }
+
+  /* Positioned, or the spoken-only labels inside would stretch the page. */
+  .projects,
+  .cv {
+    position: relative;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+}

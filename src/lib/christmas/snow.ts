@@ -35,6 +35,13 @@ function drawDrift(pen: CanvasRenderingContext2D, surface: Surface, view: View):
   pen.stroke();
 }
 
+/** Whether a ledge is in sight in its pane: on a wide home page the projects and the CV scroll on their own. */
+export function inPane(ledge: Element): boolean {
+  const pane = ledge.closest(".projects, .cv")?.getBoundingClientRect();
+  const { top } = ledge.getBoundingClientRect();
+  return pane === undefined || (top >= pane.top && top <= pane.bottom);
+}
+
 /** Let it snow until `signal` aborts; not at all for visitors who want less motion. */
 export function startSnow(doc: Document, signal: AbortSignal): void {
   const win = doc.defaultView;
@@ -77,7 +84,7 @@ export function startSnow(doc: Document, signal: AbortSignal): void {
       seen.set(ledge, fresh);
     }
     ledges = seen;
-    snowfall.surfaces = [...seen.values()];
+    snowfall.surfaces = [...seen].filter(([ledge]) => inPane(ledge)).map(([, surface]) => surface);
   };
 
   let measured = -Infinity;
@@ -101,6 +108,12 @@ export function startSnow(doc: Document, signal: AbortSignal): void {
   signal.addEventListener("abort", () => {
     win.cancelAnimationFrame(frame);
   });
+
+  // A pane that scrolls moves its cards but not the page: measure on the next frame.
+  const paneScrolled = ({ target }: Event): void => {
+    if (target !== doc) measured = -Infinity;
+  };
+  win.addEventListener("scroll", paneScrolled, { capture: true, passive: true, signal });
 
   const sweep = (event: PointerEvent): void => {
     snowfall.brush(event.clientX, event.clientY, Math.max(-200, Math.min(200, event.movementX * 25)), view());
