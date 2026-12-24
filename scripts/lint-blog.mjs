@@ -26,16 +26,16 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const BLOG_DIR = process.argv[2] ?? join(ROOT, "src/content/blog");
-// The colours are in index.css, which every page has; the post rules in blog.css.
-const CSS_FILES = process.argv.length > 3 ? process.argv.slice(3) : ["index.css", "blog.css"].map((name) => join(ROOT, "src/styles", name));
+// The colours are the shared tokens; the post rules are in blog.css and index.css.
+const CSS_FILES = process.argv.length > 3 ? process.argv.slice(3) : ["node_modules/@kuhyx/web-ui/dist/tokens.css", "src/styles/index.css", "src/styles/blog.css"].map((name) => join(ROOT, name));
 
 const MAX_CODE_COLUMNS = 80;
 const MAX_INTRO_SENTENCES = 3;
 const MAX_IMG_WIDTH_PX = 640;
 const MIN_CONTRAST = 4.5;
 // Text tokens checked against each background token. Accent is warn-only.
-const TEXT_TOKENS = ["fg", "muted", "accent"];
-const BG_TOKENS = ["bg", "card"];
+const TEXT_TOKENS = ["text", "text-muted", "accent"];
+const BG_TOKENS = ["bg", "surface-1"];
 const WARN_ONLY_TOKENS = new Set(["accent"]);
 
 const errors = [];
@@ -177,14 +177,15 @@ function lintStylesheet(css) {
     errors.push(`${label}: missing \`.prose pre { overflow-x: auto }\` (code would widen the page)`);
   }
 
-  const light = /:root\s*\{([^}]*)\}/.exec(css);
-  const dark = /prefers-color-scheme\s*:\s*dark\s*\)\s*\{\s*:root\s*\{([^}]*)\}/.exec(css);
-  if (!light || !dark) {
+  // The shared tokens are dark by default; the light scheme overrides them.
+  const base = /:root\s*\{([^}]*)\}/.exec(css);
+  const light = /prefers-color-scheme\s*:\s*light\s*\)\s*\{\s*:root\s*\{([^}]*)\}/.exec(css);
+  if (!base || !light) {
     errors.push(`${label}: cannot find the light :root and dark :root colour tokens to check contrast`);
     return;
   }
-  const lightTokens = parseTokens(light[1]);
-  const themes = { light: lightTokens, dark: { ...lightTokens, ...parseTokens(dark[1]) } };
+  const darkTokens = parseTokens(base[1]);
+  const themes = { light: { ...darkTokens, ...parseTokens(light[1]) }, dark: darkTokens };
   for (const [theme, tokens] of Object.entries(themes)) {
     for (const fg of TEXT_TOKENS) {
       for (const bg of BG_TOKENS) {

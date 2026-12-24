@@ -1,38 +1,13 @@
 /* The editor page's styles; bundled by `pnpm build:admin` beside its script. */
-:root {
-  --bg: #f6f4f3;
-  --fg: #211d1b;
-  --muted: #70625b;
-  --accent: #b8862e;
-  --border: #e0dad7;
-  --card: #fcfbfb;
-  --on-fill: #211d1b;
-  --danger: #a4321f;
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 1rem;
-  --space-4: 1.5rem;
-  --space-5: 2rem;
-  --radius-sm: 0.5rem;
-  --radius-md: 0.75rem;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #211d1b;
-    --fg: #eceae9;
-    --muted: #aaa09a;
-    --border: #463e3a;
-    --card: #2b2624;
-    --danger: #e08b7c;
-  }
-}
+@import "@kuhyx/web-ui/tokens.css";
+@import "@kuhyx/web-ui/components.css";
 * {
   box-sizing: border-box;
 }
 body {
   margin: 0;
   background: var(--bg);
-  color: var(--fg);
+  color: var(--text);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   line-height: 1.55;
 }
@@ -45,33 +20,13 @@ h1 {
   font-size: 1.5rem;
   margin: 0 0 var(--space-4);
 }
-label {
-  display: block;
-  font-size: 0.85rem;
-  color: var(--muted);
-  margin-bottom: var(--space-1);
-}
-input,
-textarea,
-select,
-button {
-  font: inherit;
-  color: inherit;
-}
-input,
+input:where(:not([type="checkbox"], [type="file"])),
 textarea {
   width: 100%;
-  padding: var(--space-2);
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
 }
 textarea {
   min-height: 24rem;
   resize: vertical;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.9rem;
-  line-height: 1.6;
 }
 .field {
   margin-bottom: var(--space-3);
@@ -86,35 +41,10 @@ textarea {
   flex: 1 1 12rem;
   margin-bottom: 0;
 }
-button {
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--card);
-  cursor: pointer;
-}
-button:hover:enabled {
-  border-color: var(--accent);
-}
-button:disabled {
-  opacity: 0.5;
-  cursor: default;
-}
-button.primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--on-fill);
-}
-button.danger {
-  color: var(--danger);
-}
 .checkbox {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-}
-.checkbox input {
-  width: auto;
 }
 .layout {
   display: flex;
@@ -133,49 +63,28 @@ button.danger {
   margin: 0 0 var(--space-3);
   padding: 0;
 }
-.posts button {
-  width: 100%;
-  text-align: left;
+/* The title over its date, both at the start of the row. */
+.posts .list-row {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
   margin-bottom: var(--space-1);
-  border-color: transparent;
-}
-.posts button[aria-current="true"] {
-  border-color: var(--accent);
-}
-.posts small {
-  display: block;
-  color: var(--muted);
 }
 .actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
+  justify-content: flex-start;
   align-items: center;
   margin-top: var(--space-3);
 }
 .images {
   margin-top: var(--space-3);
   font-size: 0.85rem;
-  color: var(--muted);
+  color: var(--text-muted);
 }
 .images code {
   cursor: pointer;
 }
-#status {
-  margin-top: var(--space-3);
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--card);
-  white-space: pre-wrap;
-  font-size: 0.9rem;
-}
 #status:empty {
   display: none;
-}
-#status[data-tone="bad"] {
-  border-color: var(--danger);
-  color: var(--danger);
 }
 .login {
   max-width: 22rem;
@@ -188,12 +97,6 @@ svg.icon {
   height: 1em;
   vertical-align: -0.125em;
   fill: currentColor;
-}
-.btn-icon {
-  padding: var(--space-2);
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
 }
 .sr-only {
   position: absolute;
@@ -219,30 +122,12 @@ svg.icon {
   align-items: flex-start;
   gap: var(--space-2);
 }
-.glyph-label {
-  flex: none;
-  padding-top: var(--space-2);
-  color: var(--muted);
-  font-size: 1.25rem;
-}
 .posts .icon {
-  color: var(--muted);
+  color: var(--text-muted);
 }
-.btn-icon svg.icon {
+button svg.icon {
   width: 1.25rem;
   height: 1.25rem;
-}
-#status {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-size: 1.25rem;
-}
-#status[data-tone="ok"] {
-  color: var(--accent);
-}
-#status[data-tone="offline"] {
-  color: var(--muted);
 }
 #status[data-tone="busy"] svg.icon {
   animation: spin 0.9s linear infinite;
@@ -251,4 +136,14 @@ svg.icon {
   to {
     transform: rotate(360deg);
   }
+}
+#status {
+  margin-top: var(--space-3);
+  white-space: pre-wrap;
+  font-size: 1.25rem;
+}
+.glyph-label {
+  flex: none;
+  padding-top: var(--space-2);
+  font-size: 1.25rem;
 }

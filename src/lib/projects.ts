@@ -69,13 +69,13 @@ function glyphLine(doc: Document, icon: string, label: string, className: string
 
 function list(doc: Document, className: string, items: readonly string[]): HTMLUListElement {
   const ul = element(doc, "ul", undefined, className);
-  ul.append(...items.map((item) => element(doc, "li", item)));
+  ul.append(...items.map((item) => element(doc, "li", item, "pill")));
   return ul;
 }
 
 /** One project card: name, description, languages, last push, topics, live site. */
 export function projectCard(doc: Document, project: Project): HTMLElement {
-  const card = element(doc, "article", undefined, "project-card");
+  const card = element(doc, "article", undefined, "card project-card");
   const heading = element(doc, "h3");
   heading.append(externalLink(doc, project.url, project.name));
   card.append(heading);
@@ -96,7 +96,7 @@ export function projectCard(doc: Document, project: Project): HTMLElement {
     card.append(list(doc, "project-card__topics", project.topics));
   }
   if (project.homepage !== null) {
-    const live = externalLink(doc, project.homepage, "", "project-card__homepage");
+    const live = externalLink(doc, project.homepage, "", "icon-btn project-card__homepage");
     live.setAttribute("aria-label", "Live site");
     live.append(iconElement(doc, glyphs.external));
     card.append(live);

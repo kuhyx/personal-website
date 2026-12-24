@@ -11,5 +11,5 @@ const { meta } = Astro.props;
 ---
 
 <p class="post-meta">
-  <time datetime={meta.date}>{formatDate(meta.date)}</time>{meta.tags.map((tag) => <span class="post-meta__tag">{tag}</span>)}
+  <time datetime={meta.date}>{formatDate(meta.date)}</time>{meta.tags.map((tag) => <span class="pill post-meta__tag">{tag}</span>)}
 </p>

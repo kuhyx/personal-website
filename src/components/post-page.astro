@@ -17,5 +17,5 @@ const { meta } = Astro.props;
   <h1>{meta.title}</h1>
   <PostMetaLine meta={meta} />
   <PostBody><slot /></PostBody>
-  <p class="post__back"><a href="/blog" aria-label="All posts"><Icon name="back" /></a></p>
+  <p class="post__back"><a class="icon-btn" href="/blog" aria-label="All posts"><Icon name="back" /></a></p>
 </article>

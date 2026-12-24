@@ -186,6 +186,7 @@ export function postListItems(
     const item = doc.createElement("li");
     const button = doc.createElement("button");
     button.type = "button";
+    button.className = "list-row";
     button.setAttribute("aria-current", String(post.slug === current));
     const label = doc.createElement("span");
     label.textContent = post.meta.title;
@@ -200,6 +201,14 @@ export function postListItems(
     return item;
   });
 }
+
+/** The shared banner tone each status wears. */
+const TONE_CLASS: Record<Tone, string> = {
+  ok: "is-success",
+  bad: "is-danger",
+  busy: "",
+  offline: "is-warning",
+};
 
 /**
  * The status reporter: a glyph per tone, the sentence spoken-only (textgate:
@@ -220,6 +229,7 @@ export function statusReporter(
     }
     status.replaceChildren(...shown, spoken);
     status.dataset.tone = tone;
+    status.className = `banner ${TONE_CLASS[tone]}`.trim();
   };
 }
 

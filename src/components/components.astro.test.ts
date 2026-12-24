@@ -159,7 +159,7 @@ describe("post meta and post page", () => {
     const html = await render(PostPage, { meta: META }, { default: "<p>Body</p>" });
     expect(html).toContain("<h1>A &lt;post&gt;</h1>");
     expect(html).toContain('<div class="prose"><p>Body</p></div>');
-    expect(html).toContain('<a href="/blog" aria-label="All posts"><svg class="icon"');
+    expect(html).toContain('<a class="icon-btn" href="/blog" aria-label="All posts"><svg class="icon"');
   });
 });
 
@@ -168,7 +168,7 @@ describe("pages", () => {
     const html = await render(BaseLayout, { path: "/blog", current: "/blog" }, { default: "<p>x</p>" });
     expect(html).toContain("<title>Blog — Krzysztof Rudnicki</title>");
     expect(html).toContain('<link rel="alternate" type="text/markdown" href="/blog.md" />');
-    expect(html).toContain('<main class="page"><nav class="site-nav"');
+    expect(html).toContain('<main class="page"><nav class="tabs site-nav"');
     expect(html).toContain('<footer class="site-footer"><kuhy-credit placement="above" align="end"');
     expect(html).toMatch(/<meta name="build-id" content="[0-9a-f]{7,}">/);
   });
@@ -191,7 +191,7 @@ describe("pages", () => {
     expect(html).toContain('<meta name="robots" content="noindex" />');
     expect(html).toContain('<h1 aria-label="Not found"><svg class="icon"');
     expect(html).not.toContain("aria-current");
-    expect(await render(NotFound)).toContain('<a href="/blog" aria-label="Read the blog"><svg');
+    expect(await render(NotFound)).toContain('<a class="icon-btn" href="/blog" aria-label="Read the blog"><svg');
     expect(NOT_FOUND_ROUTE).toBe("/404");
   });
 });
@@ -209,7 +209,7 @@ describe("the picked logo", () => {
   });
 
   it("is the first thing in the nav, as a decorative mark", async () => {
-    const nav = (await render(IndexPage)).split('<nav class="site-nav"')[1]?.split("</nav>")[0] ?? "";
+    const nav = (await render(IndexPage)).split('<nav class="tabs site-nav"')[1]?.split("</nav>")[0] ?? "";
     expect(nav).toMatch(/^[^<]*<svg [^>]*class="site-nav__mark" width="28" height="28" aria-hidden="true">/);
     // In the page itself, in whole units: no request, and no bytes no eye can see.
     expect(nav.split("</svg>")[0]).not.toMatch(/\d\.\d|id=/);

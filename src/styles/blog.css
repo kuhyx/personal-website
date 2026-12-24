@@ -24,7 +24,7 @@
 }
 
 .blog__entry h2 a {
-  color: var(--fg);
+  color: var(--text);
 }
 
 .blog__entry h2 a:hover {
@@ -33,7 +33,7 @@
 
 .blog__summary {
   margin: var(--space-2) 0 0;
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 .post-meta {
@@ -42,17 +42,8 @@
   align-items: center;
   gap: var(--space-2);
   margin: var(--space-2) 0 0;
-  color: var(--muted);
+  color: var(--text-muted);
   font-size: 0.875rem;
-}
-
-.post-meta__tag {
-  font-size: 0.75rem;
-  letter-spacing: 0.15em;
-  background: var(--border);
-  color: var(--fg);
-  border-radius: var(--radius-md);
-  padding: var(--space-1) var(--space-2);
 }
 
 .post__back {
@@ -103,7 +94,7 @@
 }
 
 .prose li::marker {
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 .prose img {
@@ -112,7 +103,7 @@
   height: auto;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  background: var(--card);
+  background: var(--surface-1);
 }
 
 .prose blockquote {
@@ -120,9 +111,9 @@
   margin-right: 0;
   padding: var(--space-2) var(--space-3);
   border-left: 3px solid var(--accent);
-  background: var(--card);
+  background: var(--surface-1);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 .prose blockquote > *:last-child {
@@ -136,27 +127,12 @@
 
 .prose table {
   width: 100%;
-  border-collapse: collapse;
-  font-size: 0.9375rem;
-}
-
-.prose th,
-.prose td {
-  border: 1px solid var(--border);
-  padding: var(--space-2);
-  text-align: left;
-  vertical-align: top;
-}
-
-.prose th {
-  background: var(--card);
-  font-weight: 600;
 }
 
 .prose code {
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   font-size: 0.875em;
-  background: var(--card);
+  background: var(--surface-1);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   padding: 0.1em 0.35em;
@@ -165,7 +141,7 @@
 .prose pre {
   overflow-x: auto;
   padding: var(--space-3);
-  background: var(--card);
+  background: var(--surface-1);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   line-height: 1.5;
@@ -185,7 +161,7 @@
    with every other. Weight, italics and the accent carry the distinction. */
 .hljs-comment,
 .hljs-quote {
-  color: var(--muted);
+  color: var(--text-muted);
   font-style: italic;
 }
 
@@ -221,7 +197,7 @@
 
 .hljs-deletion {
   text-decoration: line-through;
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 .hljs-emphasis {
@@ -239,7 +215,7 @@
 }
 
 .blog__empty {
-  color: var(--muted);
+  color: var(--text-muted);
   font-size: 2rem;
 }
 

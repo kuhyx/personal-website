@@ -143,7 +143,7 @@ function setGlyph(button: HTMLButtonElement, icon: string, label: string): void 
 function clearButton(doc: Document, app: CatalogApp, stores: Stores): HTMLButtonElement {
   const button = doc.createElement("button");
   button.type = "button";
-  button.className = "app-card__clear";
+  button.className = "icon-btn on-image app-card__clear";
   const rest = (): void => {
     delete button.dataset.armed;
     setGlyph(button, glyphs.clear, `Delete what I saved in ${app.title}`);
@@ -165,7 +165,7 @@ function clearButton(doc: Document, app: CatalogApp, stores: Stores): HTMLButton
 /** One app: its phone screenshot and name, linked; a clear button if it saved data. */
 export async function appCard(doc: Document, app: CatalogApp, stores: Stores): Promise<HTMLElement> {
   const card = doc.createElement("article");
-  card.className = "app-card";
+  card.className = "card app-card";
   const link = doc.createElement("a");
   link.href = `/apps/${app.name}/`;
   link.title = [app.summary, app.limits].filter((text) => text !== "").join(" ");

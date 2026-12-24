@@ -30,13 +30,6 @@
   grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
 }
 
-.project-card {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: var(--space-3);
-  background: var(--card);
-}
-
 .project-card h3 {
   margin: 0 0 var(--space-2);
   font-size: 1.25rem;
@@ -45,7 +38,7 @@
 
 .project-card p {
   margin: 0 0 var(--space-2);
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 .project-card__meta {
@@ -63,7 +56,7 @@
 }
 
 .project-card__meta dt {
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 .project-card__meta dd {
@@ -80,16 +73,6 @@
   gap: var(--space-1);
 }
 
-.project-card__langs li {
-  font-size: 0.75rem;
-  letter-spacing: 0.15em;
-  font-weight: 600;
-  color: var(--accent);
-  border: 1px solid var(--accent);
-  border-radius: var(--radius-md);
-  padding: var(--space-1) var(--space-2);
-}
-
 .project-card__topics {
   list-style: none;
   padding: 0;
@@ -99,20 +82,8 @@
   gap: var(--space-1);
 }
 
-.project-card__topics li {
-  font-size: 0.75rem;
-  letter-spacing: 0.15em;
-  background: var(--border);
-  border-radius: var(--radius-md);
-  padding: var(--space-1) var(--space-2);
-}
-
 .project-card__homepage {
-  display: block;
   margin-top: var(--space-2);
-  font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
 }
 
 .experience {
@@ -127,7 +98,7 @@
 
 .experience__dates {
   margin: var(--space-1) 0 var(--space-2);
-  color: var(--muted);
+  color: var(--text-muted);
   font-size: 1rem;
 }
 
@@ -147,21 +118,6 @@
   justify-content: space-between;
   gap: var(--space-3);
   flex-wrap: wrap;
-}
-
-.cv__download {
-  font-size: 1rem;
-  font-weight: 600;
-  border: 1px solid var(--accent);
-  border-radius: var(--radius-sm);
-  padding: 0.75rem 1.5rem;
-  white-space: nowrap;
-}
-
-.cv__download:hover {
-  text-decoration: none;
-  background: var(--accent);
-  color: var(--on-fill);
 }
 
 .cv__subheading {
@@ -191,7 +147,7 @@
 }
 
 .cv__skills dt {
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 .cv__skills dd {
@@ -228,15 +184,9 @@
   align-items: center;
 }
 
-.cv__download {
-  display: inline-flex;
-  align-items: center;
-  padding: var(--space-2) var(--space-3);
-}
-
 .projects__state {
   margin: var(--space-3) 0;
-  color: var(--muted);
+  color: var(--text-muted);
   font-size: 2rem;
 }
 
@@ -246,14 +196,6 @@
 
 .project-card__meta dt {
   display: inline-flex;
-}
-
-.project-card__homepage {
-  display: inline-flex;
-  width: 2.75rem;
-  height: 2.75rem;
-  align-items: center;
-  justify-content: center;
 }
 
 /* Wide screens: the intro in one row, then projects and CV side by side.

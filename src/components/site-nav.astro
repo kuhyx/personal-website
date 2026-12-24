@@ -12,7 +12,7 @@ interface Props {
 const links = navLinks(Astro.props.current);
 ---
 
-<nav class="site-nav" aria-label="Site">
+<nav class="tabs site-nav" aria-label="Site">
   <Fragment set:html={inlineMark(logo)} />
   {
     links.map((link) => (

@@ -5,7 +5,8 @@
  * 14 KB, and then waits a full round trip for the browser. So each page is one
  * file under that size that holds all it needs to draw and to run: Astro
  * inlines the styles (`inlineStylesheets: "always"`), this step inlines the
- * scripts, and the build fails when a page grows over the budget.
+ * scripts, drops the shared control rules a page cannot use, and the build
+ * fails when a page grows over the budget.
  * A post over it only warns.
  *
  * What stays outside is what no visitor waits for: tab icons, and chunks that
@@ -14,11 +15,12 @@
 
 import { createHash } from "node:crypto";
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
-import { basename, extname, join } from "node:path";
+import { basename, dirname, extname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { brotliCompressSync, constants, gzipSync } from "node:zlib";
 import type { AstroIntegration } from "astro";
 import { build, type Plugin, type Rolldown } from "vite";
+import { usedCss } from "./used-css";
 
 /** Ten packets of 1,448 bytes, less the response headers, HTTP/2 frames and TLS records. */
 const BUDGET = 14_000;
@@ -27,6 +29,7 @@ const COMPRESSED = new Set([".css", ".html", ".js", ".json", ".md", ".svg", ".tx
 const SCRIPT = /<script type="module" src="\/_astro\/([^"]+)"><\/script>/g;
 const LAZY = /<template id="([^"]+)" data-lazy[^>]*>(.*?)<\/template>/gs;
 const ENTRY = "\0page-scripts";
+const STYLE = /(<style>)(.*?)(<\/style>)/gs;
 /** What Vite wraps around every `import()` it bundles. */
 const VITE_HELPER = "\0vite/preload-helper.js";
 
@@ -124,12 +127,21 @@ function isPost({ page }: PageSize): boolean {
   return /^\/?blog\/[^/]+\/index\.html$/.test(page);
 }
 
+/** The sheet whose unused rules a page does not carry. */
+const SHARED = join(dirname(fileURLToPath(import.meta.url)), "../node_modules/@kuhyx/web-ui/dist/components.css");
+
 /** Rewrites the pages of a finished build in `dist`, and packs every text file. */
 export async function onePerPage(dist: string): Promise<PageSize[]> {
   const assets = join(dist, "_astro");
   const bundles = new Map<string, string>();
   const scripts = new Set<string>();
   const sizes: PageSize[] = [];
+  const shared = readFileSync(SHARED, "utf8");
+  // What any page may load later counts as used on every page.
+  const later = filesIn(dist)
+    .filter((file) => file.endsWith(".js"))
+    .map((file) => readFileSync(file, "utf8"))
+    .join("\n");
   for (const page of filesIn(dist).filter((file) => file.endsWith(".html"))) {
     let html = readFileSync(page, "utf8");
     const files = [...html.matchAll(SCRIPT)].map((match) => match[1] ?? "");
@@ -140,12 +152,16 @@ export async function onePerPage(dist: string): Promise<PageSize[]> {
       bundles.set(key, code);
       html = html.replace(SCRIPT, "").replace("</body>", () => `<script type="module">${code}</script></body>`);
     }
+    // Read before the lazy parts leave the page: they are drawn with its style.
+    const markup = html.replace(STYLE, "");
     html = html.replace(LAZY, (_all, id: string, content: string) => {
       const hash = createHash("sha256").update(content).digest("hex").slice(0, 8);
       const name = `${id}.${hash}.txt`;
       writeFileSync(join(assets, name), content);
       return `<template id="${id}" data-lazy="/_astro/${name}"></template>`;
     });
+    const code = `${later}\n${[...markup.matchAll(/<script[^>]*>(.*?)<\/script>/gs)].map((match) => match[1]).join("\n")}`;
+    html = html.replace(STYLE, (_all, open: string, css: string, close: string) => open + usedCss(css, { markup, code, shared }) + close);
     writeFileSync(page, html);
     sizes.push({ page: page.slice(dist.length), bytes: brotli(html).length });
   }

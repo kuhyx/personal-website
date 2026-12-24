@@ -15,15 +15,16 @@
     "lint": "node scripts/lint-blog.mjs && astro sync && tsc --noEmit && eslint src && astro check",
     "preview": "astro preview",
     "test": "vitest run",
-    "coverage": "vitest run --coverage"
+    "coverage": "vitest run --coverage",
+    "verify": "pnpm build && pnpm build:admin && tsc --noEmit && eslint src && vitest run --coverage"
   },
   "dependencies": {
-    "@astrojs/markdown-remark": "7.3.10",
+    "@astrojs/markdown-remark": "7.4.0",
     "@bruceblay/materia-ui-css": "0.1.3",
     "@kuhyx/kuhy-credit": "github:kuhyx/utils#kuhy-credit-v0.3.0&path:/kuhy_credit/web",
-    "@kuhyx/web-ui": "github:kuhyx/utils#web_ui-v0.5.0&path:/web_ui",
-    "astro": "7.4.14",
-    "highlight.js": "11.12.0",
+    "@kuhyx/web-ui": "github:kuhyx/utils#web_ui-v0.6.4&path:/web_ui",
+    "astro": "7.5.3",
+    "highlight.js": "11.13.0",
     "lowlight": "3.3.0"
   },
   "devDependencies": {
@@ -31,18 +32,18 @@
     "@eslint/js": "10.0.1",
     "@testing-library/dom": "10.4.2",
     "@testing-library/jest-dom": "8.0.0",
-    "@testing-library/user-event": "14.6.14",
+    "@testing-library/user-event": "14.6.15",
     "@types/hast": "3.0.5",
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "@vitest/coverage-v8": "5.1.2",
-    "eslint": "10.16.0",
+    "eslint": "10.17.0",
     "eslint-plugin-astro": "3.2.3",
-    "jsdom": "31.0.1",
+    "jsdom": "31.3.0",
     "sharp": "0.35.6",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.75.0",
-    "vite": "8.4.2",
+    "typescript-eslint": "8.77.0",
+    "vite": "8.4.5",
     "vitest": "5.1.2"
   },
-  "packageManager": "pnpm@12.23.0"
+  "packageManager": "pnpm@12.30.1"
 }

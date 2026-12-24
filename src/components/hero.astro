@@ -15,9 +15,9 @@ const { header, summary } = cv;
   <p class="hero__summary">{summary.en}</p>
   <nav class="hero__links" aria-label="Contact">
     <a href={`mailto:${header.email}`}>{header.email}</a>
-    <a href={header.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Icon name="github" /></a>
-    <a href={header.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Icon name="linkedin" /></a>
-    <a href={`https://discord.com/users/${header.discord}`} target="_blank" rel="noreferrer" aria-label="Discord"
+    <a class="icon-btn" href={header.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Icon name="github" /></a>
+    <a class="icon-btn" href={header.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Icon name="linkedin" /></a>
+    <a class="icon-btn" href={`https://discord.com/users/${header.discord}`} target="_blank" rel="noreferrer" aria-label="Discord"
       ><Icon name="discord" /></a
     >
   </nav>

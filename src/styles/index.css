@@ -1,34 +1,6 @@
 /* Design tokens — unified-design-system (~/.claude/skills/unified-design-system).
    Same hex values as every other repo in the family; --accent stays
    constant across themes (it's already light enough for dark bg). */
-:root {
-  --bg: #f6f4f3;
-  --fg: #211d1b;
-  --muted: #70625b;
-  --accent: #b8862e;
-  --border: #e0dad7;
-  --card: #fcfbfb;
-  --on-fill: #211d1b; /* text/icons ON a filled accent surface (rule: never text-on-dark here) */
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 1rem;
-  --space-4: 1.5rem;
-  --space-5: 2rem;
-  --space-6: 3rem;
-  --radius-sm: 0.5rem;
-  --radius-md: 0.75rem;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #211d1b;
-    --fg: #eceae9;
-    --muted: #aaa09a;
-    --border: #463e3a;
-    --card: #2b2624;
-  }
-}
-
 * {
   box-sizing: border-box;
 }
@@ -41,7 +13,7 @@ html {
 body {
   margin: 0;
   background: var(--bg);
-  color: var(--fg);
+  color: var(--text);
   font-family:
     system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   line-height: 1.55;
@@ -89,25 +61,16 @@ h2 {
   display: flex;
   gap: var(--space-3);
   margin-bottom: var(--space-5);
-  padding-bottom: var(--space-2);
-  border-bottom: 1px solid var(--border);
-  font-weight: 600;
-}
-
-.site-nav a {
-  color: var(--muted);
 }
 
 /* The logo, shown round: its master keeps the letters clear of a circle crop. */
 .site-nav__mark {
   display: block;
+  align-self: center;
+  padding: 0;
   width: 1.75rem;
   height: 1.75rem;
   border-radius: 50%;
-}
-
-.site-nav a[aria-current="page"] {
-  color: var(--accent);
 }
 
 /* The blog index reuses the page rhythm; its heading is an h1, so it needs the
@@ -152,40 +115,14 @@ h2 {
   flex: none;
 }
 
-.hero__links .icon,
 .site-nav .icon {
   width: 1.75rem;
   height: 1.75rem;
 }
 
-/* The current section gets a bar as well as the accent, so it never rests on
-   colour alone. */
-.site-nav a[aria-current="page"] {
-  box-shadow: inset 0 -3px 0 var(--accent);
-  padding-bottom: var(--space-1);
-}
-
 .spinner {
   display: block;
-  width: 2rem;
-  height: 2rem;
   margin: var(--space-3) 0;
-  border: 3px solid var(--border);
-  border-top-color: var(--accent);
-  border-radius: 50%;
-  animation: spin 0.9s linear infinite;
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .spinner {
-    animation-duration: 3s;
-  }
 }
 
 .not-found h1 {
