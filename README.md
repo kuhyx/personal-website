@@ -47,17 +47,19 @@ pnpm build      # this command runs `blog lint`, `astro check`, and `astro build
 But just the `Caddy` config treats a lost path the right way.
 It sends back `404.html` with a real 404 code.
 
-## Each page fits in one answer
+## The server sends each page in one trip
 
-A server that meets a new browser sends about 14 KB, and then it must wait.
-So each page of this site is one file below 14,000 bytes, packed with `Brotli`.
-The file holds its own styles, scripts, and logo.
+The server sends `14 KB` in the first trip.
+So I keep each page below that size.
+The page holds its own styles and code.
 
-- `scripts/one-response.ts` runs at the end of `astro build`.
-- It puts the scripts in the page, and it writes a `.br` and a `.gz` file next to each text file.
-- It prints the size of each page, and the build fails when a page is too big.
-- A long blog post only gets a warning, so it still goes out.
-- The hidden game menu and the Christmas show stay in their own files, and the browser gets them only when they start.
+- `scripts/one-response.ts` does this at the end of a build.
+- It puts the code in the page.
+- It packs each text file with `Brotli` and `gzip`.
+- It prints the size of each page.
+- It stops the build if a page is too big.
+- A long blog post does not stop the build.
+- The page loads the game screen and the snow later.
 
 ## The site dresses up for Christmas
 
