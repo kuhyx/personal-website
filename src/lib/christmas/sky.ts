@@ -18,6 +18,8 @@ export function startSky(doc: Document, clock: () => Date, onStar: () => void, s
   repeat(
     () => {
       const dark = darkness(clock());
+      // The first sky is there at once; only a later change of it fades in.
+      if (root.dataset.sky !== undefined) root.dataset.skyMoves = "";
       root.style.setProperty("--xmas-dark", `${(dark * 100).toFixed(1)}%`);
       root.dataset.sky = dark === 1 ? "night" : dark > 0 ? "dusk" : "day";
       star.hidden = dark < 1;
@@ -28,5 +30,6 @@ export function startSky(doc: Document, clock: () => Date, onStar: () => void, s
   signal.addEventListener("abort", () => {
     root.style.removeProperty("--xmas-dark");
     delete root.dataset.sky;
+    delete root.dataset.skyMoves;
   });
 }

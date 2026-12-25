@@ -8,7 +8,9 @@
 
 /* --- Sky: dusk tints the light theme, night replaces either theme --------- */
 
-body {
+/* Fades run only while the page stays open. Halfway from a light page to the
+   night its text is as dark as the sky, so a page that opens at night starts dark. */
+html[data-sky-moves] body {
   transition: background-color 2s, color 2s;
 }
 
@@ -46,7 +48,7 @@ html[data-sky="night"] {
   --accent-text: #d9a441;
 }
 
-/* A starry strip at the top, faded in with the night. Negative z-index: it
+/* A starry strip at the top, there at night. Negative z-index: it
    paints over the page's background and under everything else. */
 body::before {
   content: "";
@@ -55,7 +57,6 @@ body::before {
   inset: 0 0 auto;
   height: 32rem;
   opacity: 0;
-  transition: opacity 3s;
   background:
     radial-gradient(1.5px 1.5px at 12% 18%, #fff, transparent),
     radial-gradient(1px 1px at 23% 42%, #cdd8ff, transparent),
@@ -67,6 +68,10 @@ body::before {
     radial-gradient(1px 1px at 5% 55%, #fff, transparent),
     radial-gradient(1px 1px at 96% 61%, #fff, transparent),
     linear-gradient(#070b1a, transparent);
+}
+
+html[data-sky-moves] body::before {
+  transition: opacity 3s;
 }
 
 html[data-sky="night"] body::before {

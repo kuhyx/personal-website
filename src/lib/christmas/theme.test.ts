@@ -12,4 +12,12 @@ describe("night sky theme", () => {
       expect(night).toContain(`${token}:`);
     },
   );
+
+  it("fades no page that has just opened", () => {
+    const fading = [...css.matchAll(/^([^{}\n]+) \{[^{}]*\btransition:/gm)].map(([, selector]) => selector);
+    expect(fading.filter((selector) => /\bbody\b/.test(selector ?? ""))).toEqual([
+      "html[data-sky-moves] body",
+      "html[data-sky-moves] body::before",
+    ]);
+  });
 });

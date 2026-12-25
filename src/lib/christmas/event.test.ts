@@ -86,6 +86,17 @@ describe("the event", () => {
     expect(document.querySelector("[data-xmas]")).toBeNull();
   });
 
+  it("opens on the night at once, and fades only when the sky changes later", async () => {
+    const root = document.documentElement;
+    startChristmas(document, NIGHT, off.signal);
+    expect(root.dataset.sky).toBe("night");
+    expect(root.dataset.skyMoves).toBeUndefined();
+    await vi.advanceTimersByTimeAsync(20_000);
+    expect(root.dataset.skyMoves).toBe("");
+    off.abort();
+    expect(root.dataset.skyMoves).toBeUndefined();
+  });
+
   it("shows no star by day, and no snow to visitors who want less motion", () => {
     still = true;
     startChristmas(document, at("2026-12-24T11:00:00Z"), off.signal);
