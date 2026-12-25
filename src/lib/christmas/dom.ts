@@ -32,7 +32,7 @@ export function svgNode<K extends keyof SVGElementTagNameMap>(
 
 /** A button that shows only the glyph `path`; `label` is spoken and is the hover title. */
 export function glyphButton(doc: Document, className: string, label: string, path: string): HTMLButtonElement {
-  const button = xmasNode(doc, "button", className);
+  const button = xmasNode(doc, "button", `icon-btn ${className}`);
   button.type = "button";
   button.title = label;
   button.setAttribute("aria-label", label);

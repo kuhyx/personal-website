@@ -246,9 +246,13 @@ export function renderImageList(
   }
   list.replaceChildren();
   for (const name of images) {
+    const chip = doc.createElement("button");
+    chip.type = "button";
+    chip.className = "chip";
     const code = doc.createElement("code");
     code.textContent = name;
-    code.addEventListener("click", () => { onPick(name); });
-    list.append(code, " ");
+    chip.append(code);
+    chip.addEventListener("click", () => { onPick(name); });
+    list.append(chip);
   }
 }

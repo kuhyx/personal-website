@@ -1,0 +1,48 @@
+/* The Final Fantasy VII menu. It comes with materia-ui-css, after the code is
+ * entered, so no page carries it in its first response. */
+.ff7-menu {
+  max-height: 96vh;
+  padding: 8px;
+  width: min(980px, 96vw);
+}
+.ff7-grid {
+  display: grid;
+  gap: 8px;
+  grid-template-areas: "main commands" "main time" "main location";
+  grid-template-columns: 1fr 210px;
+  grid-template-rows: auto auto 1fr;
+}
+.ff7-main { grid-area: main; min-height: 440px; }
+.ff7-commands { grid-area: commands; padding-left: 8px; }
+.ff7-time { grid-area: time; }
+.ff7-location { align-self: start; grid-area: location; text-align: center; }
+.ff7-hero { align-items: start; display: grid; gap: 16px; grid-template-columns: auto auto 1fr; }
+.ff7-stack { display: grid; gap: 4px; }
+.ff7-pair { align-items: baseline; display: grid; gap: 8px; grid-template-columns: 32px 1fr; }
+.ff7-materia { display: grid; gap: 6px 16px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); list-style: none; margin: 0; padding: 0; }
+.ff7-materia li { align-items: center; display: flex; gap: 8px; }
+.ff7-menu .mako-list { list-style: none; margin: 0; padding: 0; }
+.ff7-menu .mako-list-item button {
+  align-items: center;
+  display: flex;
+  padding-left: 44px;
+  position: relative;
+  width: 100%;
+}
+.ff7-menu .mako-list-item button .mako-cursor { left: -6px; position: absolute; }
+.ff7-main a:not(.mako-yellow) { color: inherit; }
+.ff7-main p { margin: 0 0 8px; }
+.ff7-credit { font-size: 15px; margin-top: 16px !important; opacity: 0.75; }
+@media (max-width: 680px) {
+  .ff7-grid { grid-template-areas: "commands" "main" "time" "location"; grid-template-columns: minmax(0, 1fr); }
+  .ff7-grid > * { min-width: 0; }
+  .ff7-main { overflow-wrap: anywhere; }
+  .ff7-commands { padding-left: 0; }
+  .ff7-menu .mako-list-item button { padding-left: 36px; white-space: nowrap; }
+  .ff7-menu { height: 100dvh; margin: 0; max-height: none; max-width: none; padding: 4px; width: 100vw; }
+  .ff7-main .mako-num { white-space: nowrap; }
+  .ff7-hero { grid-template-columns: auto 1fr; }
+  .ff7-hero > .ff7-stack:last-child { grid-column: 1 / -1; }
+  .ff7-menu .ff7-commands .mako-list { display: grid; grid-template-columns: 1fr 1fr; }
+  .ff7-main { min-height: 0; }
+}

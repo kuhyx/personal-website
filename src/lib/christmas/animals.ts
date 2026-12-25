@@ -42,7 +42,7 @@ export function startAnimals(doc: Document, clock: () => Date, signal: AbortSign
       if (walker === null) {
         walker = xmasNode(doc, "div", "xmas-animal");
         walker.setAttribute("aria-hidden", "true");
-        const speech = xmasNode(doc, "span", "xmas-animal__speech");
+        const speech = xmasNode(doc, "span", "card xmas-animal__speech");
         const body = xmasNode(doc, "span", "xmas-animal__body");
         body.textContent = animal;
         walker.append(speech, body);

@@ -79,36 +79,22 @@ html[data-sky="night"] body::before {
   position: relative;
 }
 
-.xmas-star,
-.xmas-tree-button,
-.xmas-tree__close {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
+.xmas-star {
+  position: absolute;
+  top: -2.4rem;
+  left: 7.5rem;
+  animation: xmas-light 2.5s ease-out, xmas-twinkle 3s ease-in-out 2.5s infinite;
 }
 
 .xmas-star[hidden] {
   display: none;
 }
 
-.xmas-star {
-  position: absolute;
-  top: -2.4rem;
-  left: 7.5rem;
+/* The star itself is a drawing: its gold and its glow. */
+.xmas-star svg {
   color: #ffe9a8;
   font-size: 1.5rem;
   filter: drop-shadow(0 0 6px #ffd667) drop-shadow(0 0 16px #ffb93b);
-  animation: xmas-light 2.5s ease-out, xmas-twinkle 3s ease-in-out 2.5s infinite;
-}
-
-.xmas-star:hover {
-  color: #fff;
 }
 
 @keyframes xmas-light {
@@ -159,35 +145,28 @@ html[data-sky="night"] body::before {
 
 .xmas-tree-button {
   float: right;
-  height: 1.8rem;
+  margin-block: -0.5rem;
+}
+
+.xmas-tree-button svg {
   color: #2f7a4a;
   font-size: 1.5rem;
 }
 
-html[data-sky="night"] .xmas-tree-button {
+html[data-sky="night"] .xmas-tree-button svg {
   color: #5fbf83;
 }
 
 .xmas-tree {
   width: min(34rem, 96vw);
   max-height: 96vh;
-  padding: var(--space-3);
-  border: 1px solid #37405f;
-  border-radius: var(--radius-md);
-  background: radial-gradient(circle at 50% 35%, #26335c, #0d1226 75%);
-  color: #eceae9;
   text-align: center;
-}
-
-.xmas-tree::backdrop {
-  background: rgb(5 8 20 / 0.75);
 }
 
 .xmas-tree__close {
   position: absolute;
   top: var(--space-1);
   right: var(--space-1);
-  color: inherit;
 }
 
 .xmas-tree__drawing {
@@ -267,10 +246,6 @@ html[data-sky="night"] .xmas-tree-button {
 
 .xmas-animal__speech {
   position: relative;
-  padding: var(--space-1) var(--space-2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface-1);
   font-size: 1.25rem;
   white-space: nowrap;
 }

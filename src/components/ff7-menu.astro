@@ -119,7 +119,7 @@ const COMMANDS = [
       <div class="mako-window ff7-commands">
         <ul class="mako-list" role="menu">
           {COMMANDS.map(([id, label]) => (
-            <li class="mako-list-item"><button type="button" class="bare" role="menuitem" data-command={id}>{label}</button></li>
+            <li class="mako-list-item"><button type="button" class="tap" role="menuitem" data-command={id}>{label}</button></li>
           ))}
         </ul>
       </div>
@@ -156,11 +156,14 @@ const COMMANDS = [
     open = true;
     // ?inline keeps Astro from hoisting the sheet into every page: it loads
     // as a lazy chunk only now, and goes in as one <style>.
-    const { default: css } = await import("@bruceblay/materia-ui-css/mako.css?inline");
+    const [{ default: mako }, { default: menu }] = await Promise.all([
+      import("@bruceblay/materia-ui-css/mako.css?inline"),
+      import("./ff7-menu.css?inline"),
+    ]);
     if (document.querySelector("style[data-materia]") === null) {
       const sheet = document.createElement("style");
       sheet.dataset.materia = "";
-      sheet.textContent = css;
+      sheet.textContent = mako + menu;
       document.head.append(sheet);
     }
     // The build keeps the menu out of the page, in a file of its own.
@@ -236,68 +239,3 @@ const COMMANDS = [
     feed(swipeKey(touch.clientX - touchX, touch.clientY - touchY, progress));
   }, { passive: true });
 </script>
-
-<style>
-  .ff7-menu {
-    background: #000;
-    border: 0;
-    border-radius: 0;
-    color: var(--mako-ink);
-    max-height: 96vh;
-    overflow: auto;
-    padding: 8px;
-    width: min(980px, 96vw);
-  }
-  .ff7-menu::backdrop { background: rgb(0 0 0 / 0.85); }
-  .ff7-grid {
-    display: grid;
-    gap: 8px;
-    grid-template-areas: "main commands" "main time" "main location";
-    grid-template-columns: 1fr 210px;
-    grid-template-rows: auto auto 1fr;
-  }
-  .ff7-main { grid-area: main; min-height: 440px; }
-  .ff7-commands { grid-area: commands; padding-left: 8px; }
-  .ff7-time { grid-area: time; }
-  .ff7-location { align-self: start; grid-area: location; text-align: center; }
-  .ff7-hero { align-items: start; display: grid; gap: 16px; grid-template-columns: auto auto 1fr; }
-  .ff7-stack { display: grid; gap: 4px; }
-  .ff7-pair { align-items: baseline; display: grid; gap: 8px; grid-template-columns: 32px 1fr; }
-  .ff7-materia { display: grid; gap: 6px 16px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); list-style: none; margin: 0; padding: 0; }
-  .ff7-materia li { align-items: center; display: flex; gap: 8px; }
-  .mako-list { list-style: none; margin: 0; padding: 0; }
-  /* one-look: the FF7 homage menu is a game screen with its own look. */
-  .mako-list-item button {
-    align-items: center;
-    background: none;
-    border: 0;
-    color: inherit;
-    cursor: pointer;
-    display: flex;
-    font: inherit;
-    min-height: 30px;
-    padding: 0 0 0 44px;
-    position: relative;
-    text-align: left;
-    text-shadow: inherit;
-    width: 100%;
-  }
-  .mako-list-item button:focus-visible { outline: none; }
-  .mako-list-item button :global(.mako-cursor) { left: -6px; position: absolute; }
-  .ff7-main a:not(.mako-yellow) { color: inherit; }
-  .ff7-main p { margin: 0 0 8px; }
-  .ff7-credit { font-size: 15px; margin-top: 16px !important; opacity: 0.75; }
-  @media (max-width: 680px) {
-    .ff7-grid { grid-template-areas: "commands" "main" "time" "location"; grid-template-columns: minmax(0, 1fr); }
-    .ff7-grid > * { min-width: 0; }
-    .ff7-main { overflow-wrap: anywhere; }
-    .ff7-commands { padding-left: 0; }
-    .mako-list-item button { padding-left: 36px; white-space: nowrap; }
-    .ff7-menu { height: 100dvh; margin: 0; max-height: none; max-width: none; padding: 4px; width: 100vw; }
-    .ff7-main :global(.mako-num) { white-space: nowrap; }
-    .ff7-hero { grid-template-columns: auto 1fr; }
-    .ff7-hero > .ff7-stack:last-child { grid-column: 1 / -1; }
-    .ff7-commands .mako-list { display: grid; grid-template-columns: 1fr 1fr; }
-    .ff7-main { min-height: 0; }
-  }
-</style>
