@@ -84,7 +84,7 @@ textarea {
   margin-top: var(--space-3);
   color: var(--text-muted);
 }
-#status:empty {
+.status-card:has(> #status:empty) {
   display: none;
 }
 .login {
@@ -138,8 +138,11 @@ button svg.icon {
     transform: rotate(360deg);
   }
 }
-#status {
+.status-card {
   margin-top: var(--space-3);
+}
+#status {
+  margin: 0;
   white-space: pre-wrap;
   font-size: 1.25rem;
 }

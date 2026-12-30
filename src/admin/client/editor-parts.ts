@@ -202,7 +202,7 @@ export function postListItems(
   });
 }
 
-/** The shared banner tone each status wears. */
+/** The shared tone each status wears. */
 const TONE_CLASS: Record<Tone, string> = {
   ok: "is-success",
   bad: "is-danger",
@@ -229,7 +229,7 @@ export function statusReporter(
     }
     status.replaceChildren(...shown, spoken);
     status.dataset.tone = tone;
-    status.className = `banner ${TONE_CLASS[tone]}`.trim();
+    status.className = `list-row ${TONE_CLASS[tone]}`.trim();
   };
 }
 
