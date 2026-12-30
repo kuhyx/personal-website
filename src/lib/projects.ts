@@ -1,7 +1,7 @@
 /**
  * The projects showcase, rendered in the browser from one live GitHub fetch.
  *
- * The static page ships the section with a spinner; this module replaces it
+ * The static page ships the section with a progress bar; this module replaces it
  * with the cards, the error glyph or the empty glyph. Built with DOM calls and
  * `textContent` only, never `innerHTML`: every string here comes from GitHub,
  * so none of it is ever parsed as markup.

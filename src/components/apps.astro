@@ -1,6 +1,6 @@
 ---
 /**
- * The browser versions of the repos. Ships as a spinner; `lib/apps.ts` lists
+ * The browser versions of the repos. Ships as a progress bar; `lib/apps.ts` lists
  * `/apps/catalog.json` live. textgate: glyph headings, the apps' own names.
  */
 import "../styles/apps.css";
@@ -14,7 +14,7 @@ import Icon from "./icon.astro";
     server behind them: whatever you enter is saved in this browser only, and you can delete it here.
   </p>
   <div data-apps aria-busy="true">
-    <span class="spinner" role="progressbar" aria-label="Loading apps"></span>
+    <progress aria-label="Loading apps"></progress>
   </div>
 </section>
 

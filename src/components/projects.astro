@@ -1,6 +1,6 @@
 ---
 /**
- * The projects showcase. Ships as a spinner; the script below replaces it
+ * The projects showcase. Ships as a progress bar; the script below replaces it
  * with one live fetch of the public GitHub repos. textgate: the heading and
  * every state are glyphs with spoken-only labels.
  */
@@ -10,7 +10,7 @@ import Icon from "./icon.astro";
 <section class="projects" aria-labelledby="projects-heading">
   <h2 id="projects-heading" aria-label="Projects" title="Projects"><Icon name="projects" /></h2>
   <div class="projects__body" data-projects aria-busy="true">
-    <span class="spinner" role="progressbar" aria-label="Loading projects"></span>
+    <progress aria-label="Loading projects"></progress>
   </div>
 </section>
 

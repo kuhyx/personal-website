@@ -46,21 +46,24 @@ textarea {
   align-items: center;
   gap: var(--space-2);
 }
-.layout {
+/* The posts are a bar at the top, never at the side. */
+.posts-bar {
   display: flex;
-  gap: var(--space-4);
-  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  margin-bottom: var(--space-4);
 }
-.sidebar {
-  flex: 0 0 15rem;
-}
-.editor {
-  flex: 1 1 0;
-  min-width: 0;
+.posts-bar h1 {
+  margin: 0;
 }
 .posts {
+  display: flex;
+  flex: 1 1 15rem;
+  flex-wrap: wrap;
+  gap: var(--space-1);
   list-style: none;
-  margin: 0 0 var(--space-3);
+  margin: 0;
   padding: 0;
 }
 /* The title over its date, both at the start of the row. */
@@ -68,7 +71,6 @@ textarea {
   flex-direction: column;
   align-items: flex-start;
   gap: 0;
-  margin-bottom: var(--space-1);
 }
 .actions {
   justify-content: flex-start;

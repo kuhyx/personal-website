@@ -74,9 +74,9 @@ describe("hero", () => {
 });
 
 describe("projects", () => {
-  it("ships a spinner, a mount point and the fetch script", async () => {
+  it("ships a progress bar, a mount point and the fetch script", async () => {
     const html = await render(Projects);
-    expect(html).toContain('<span class="spinner" role="progressbar" aria-label="Loading projects"></span>');
+    expect(html).toContain('<progress aria-label="Loading projects"></progress>');
     expect(html).toContain("data-projects");
     expect(html).toContain("<script");
   });

@@ -15,7 +15,7 @@ const base: Project = {
 };
 
 function container(): HTMLElement {
-  document.body.innerHTML = '<div data-projects aria-busy="true"><span class="spinner" role="progressbar" aria-label="Loading projects"></span></div>';
+  document.body.innerHTML = '<div data-projects aria-busy="true"><progress aria-label="Loading projects"></progress></div>';
   const node = document.querySelector<HTMLElement>("[data-projects]");
   if (node === null) {
     throw new Error("fixture missing");
@@ -67,7 +67,7 @@ describe("mountProjects", () => {
     const node = container();
     await mountProjects(node, () => Promise.resolve([base, { ...base, name: "other" }]));
     expect(node.querySelector(".projects__grid")?.children).toHaveLength(2);
-    expect(node.querySelector(".spinner")).toBeNull();
+    expect(node.querySelector("progress")).toBeNull();
     expect(node).not.toHaveAttribute("aria-busy");
   });
 
