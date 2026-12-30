@@ -42,6 +42,27 @@ export function inPane(ledge: Element): boolean {
   return pane === undefined || (top >= pane.top && top <= pane.bottom);
 }
 
+/**
+ * Real pixels per CSS px of the canvas, once the browser says how many it covers. LibreWolf hides its ratio: it
+ * says 2 on a 4K screen of ratio 1, and four times the pixels made the page jerk. Safari never says: `undefined`.
+ */
+export function watchRatio(canvas: Element, told: (ratio: number) => void): () => void {
+  try {
+    const observer = new ResizeObserver((entries) => {
+      const entry = entries.at(-1);
+      const ratio = Number(entry?.devicePixelContentBoxSize[0]?.inlineSize) / Number(entry?.contentRect.width);
+      if (ratio > 0 && Number.isFinite(ratio)) told(ratio);
+    });
+    observer.observe(canvas, { box: "device-pixel-content-box" });
+    return () => {
+      observer.disconnect();
+    };
+  } catch {
+    // Safari does not know this box; the ratio of the window is true there.
+    return () => undefined;
+  }
+}
+
 /** Let it snow until `signal` aborts; not at all for visitors who want less motion. */
 export function startSnow(doc: Document, signal: AbortSignal): void {
   const win = doc.defaultView;
@@ -53,6 +74,7 @@ export function startSnow(doc: Document, signal: AbortSignal): void {
 
   const snowfall = new Snowfall();
   let ledges = new Map<Element, Surface>();
+  let ratio: number | undefined;
   const view = (): View => ({
     width: win.innerWidth,
     height: win.innerHeight,
@@ -63,7 +85,7 @@ export function startSnow(doc: Document, signal: AbortSignal): void {
   /** Fit the canvas, the flake count and the surfaces to the page as it is now. */
   const measure = (): void => {
     const { width, height, scrollX, scrollY } = view();
-    const scale = Math.min(2, win.devicePixelRatio);
+    const scale = Math.min(2, ratio ?? win.devicePixelRatio);
     if (canvas.width !== Math.round(width * scale) || canvas.height !== Math.round(height * scale)) {
       canvas.width = Math.round(width * scale);
       canvas.height = Math.round(height * scale);
@@ -88,6 +110,10 @@ export function startSnow(doc: Document, signal: AbortSignal): void {
   };
 
   let measured = -Infinity;
+  const unwatch = watchRatio(canvas, (real) => {
+    ratio = real;
+    measured = -Infinity;
+  });
   let previous = 0;
   let frame = 0;
   const draw = (time: number): void => {
@@ -107,6 +133,7 @@ export function startSnow(doc: Document, signal: AbortSignal): void {
   frame = win.requestAnimationFrame(draw);
   signal.addEventListener("abort", () => {
     win.cancelAnimationFrame(frame);
+    unwatch();
   });
 
   // A pane that scrolls moves its cards but not the page: measure on the next frame.
