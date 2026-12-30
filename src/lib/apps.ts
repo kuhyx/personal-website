@@ -238,8 +238,8 @@ export async function mountApps(
     const shown = parts.filter((part) => part !== null);
     container.replaceChildren(...(shown.length > 0 ? shown : [state(doc, glyphs.empty, "No apps yet.")]));
   } catch (error: unknown) {
-    const message = error instanceof Error ? error.message : "The app list did not load.";
-    container.replaceChildren(state(doc, glyphs.error, message, "alert"));
+    const spoken = error instanceof Error ? error.message : "The app list did not load.";
+    container.replaceChildren(state(doc, glyphs.error, spoken, "alert"));
   }
   container.removeAttribute("aria-busy");
 }

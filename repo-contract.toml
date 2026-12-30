@@ -11,3 +11,7 @@ install = "pnpm install --frozen-lockfile"
 # Browser version for kuhy.duckdns.org/apps (rules: ~/src/utils/site_app/CLAUDE.md).
 [site_app]
 skip = "this is the site that serves the apps"
+
+# Apps use one word: the name of the person the site is about (rules: ~/src/utils/repo_contract).
+[one_word]
+names = ["Krzysztof Rudnicki"]
