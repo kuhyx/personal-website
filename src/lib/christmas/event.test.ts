@@ -6,7 +6,7 @@ import { withHat } from "./hat";
 import { hang, openTree, rowSizes } from "./tree";
 
 const ICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"></svg>';
-const PAGE = `<nav class="site-nav"><svg class="site-nav__mark"></svg></nav>
+const PAGE = `<nav class="site-nav"></nav>
   <header class="hero"><h1></h1></header><h2 id="projects-heading"></h2><article class="project-card"></article>
   <template id="xmas-table"><svg></svg></template>`;
 const repo = (name: string, language: string): Project => ({
@@ -58,7 +58,7 @@ describe("the event", () => {
     await vi.advanceTimersByTimeAsync(10);
     frames.shift()?.(16);
     window.dispatchEvent(new MouseEvent("pointermove", { clientX: 5, clientY: 5 }));
-    for (const part of [".xmas-star", ".xmas-hat", ".xmas-tree-button", ".xmas-table svg", ".xmas-snow"]) get(part);
+    for (const part of [".xmas-star", ".xmas-tree-button", ".xmas-table svg", ".xmas-snow"]) get(part);
     expect(document.documentElement.dataset.sky).toBe("night");
     expect(get('link[rel="icon"]').getAttribute("href")).toContain("data:image/svg+xml");
     expect(visibleWords(document.body, [])).toEqual([]);

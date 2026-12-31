@@ -57,22 +57,6 @@ h2 {
    unified-design-system rules the rest of this file follows.
    --------------------------------------------------------------------------- */
 
-.site-nav {
-  display: flex;
-  gap: var(--space-3);
-  margin-bottom: var(--space-5);
-}
-
-/* The logo, shown round: its master keeps the letters clear of a circle crop. */
-.site-nav__mark {
-  display: block;
-  align-self: center;
-  padding: 0;
-  width: 1.75rem;
-  height: 1.75rem;
-  border-radius: 50%;
-}
-
 /* The blog index reuses the page rhythm; its heading is an h1, so it needs the
    hero's size rather than the section h2 default. */
 .blog h1,
@@ -163,11 +147,21 @@ h2 {
     margin-top: 0;
   }
 
+  /* The nav lies in the footer row, opposite the credit, so that the page
+     needs no room of its own for it. */
+  body:has(.page-actions) {
+    padding-bottom: 0;
+  }
+
+  /* Clear of the Christmas switch, which has that corner. */
   .site-nav {
-    margin-bottom: var(--space-3);
+    right: auto;
+    left: calc(var(--space-5) + 4.5rem);
   }
 
   .site-footer {
+    align-items: flex-end;
+    min-height: 3.25rem;
     margin-top: auto;
     padding-block: 0;
   }

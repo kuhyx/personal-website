@@ -86,8 +86,8 @@ html[data-sky="night"] body::before {
 
 .xmas-star {
   position: absolute;
-  top: -2.4rem;
-  left: 7.5rem;
+  top: -0.75rem;
+  right: 0;
   animation: xmas-light 2.5s ease-out, xmas-twinkle 3s ease-in-out 2.5s infinite;
 }
 
@@ -114,25 +114,6 @@ html[data-sky="night"] body::before {
     opacity: 0.7;
     transform: scale(0.88);
   }
-}
-
-/* --- Logo ----------------------------------------------------------------- */
-
-.site-nav {
-  position: relative;
-}
-
-.xmas-hat {
-  position: absolute;
-  top: -0.95rem;
-  left: 0.05rem;
-  width: 1.7rem;
-  transform: rotate(-8deg);
-  pointer-events: none;
-}
-
-.xmas-hat svg {
-  display: block;
 }
 
 /* --- Snow ----------------------------------------------------------------- */

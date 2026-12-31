@@ -1,6 +1,4 @@
-/** A Santa hat on the logo: over the header mark, and drawn into the tab icon. */
-
-import { svgNode, xmasNode } from "./dom";
+/** A Santa hat on the logo: drawn into the tab icon. */
 
 /** The hat in a 100x100 box, as markup, since the tab icon is patched as text. */
 const HAT =
@@ -15,15 +13,6 @@ export function withHat(icon: string): string {
 
 /** Dress the logo until `signal` aborts. A failed icon fetch leaves the tab icon as it was. */
 export async function dressLogo(doc: Document, signal: AbortSignal): Promise<void> {
-  const mark = doc.querySelector(".site-nav__mark");
-  if (mark !== null) {
-    const hat = xmasNode(doc, "span", "xmas-hat");
-    const drawing = svgNode(doc, "svg", { viewBox: "0 0 100 100", "aria-hidden": "true" });
-    drawing.innerHTML = HAT;
-    hat.append(drawing);
-    mark.after(hat);
-  }
-
   const link = doc.querySelector<HTMLLinkElement>('link[rel="icon"][type="image/svg+xml"]');
   if (link === null) return;
   const plain = link.href;

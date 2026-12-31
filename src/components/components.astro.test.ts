@@ -168,7 +168,7 @@ describe("pages", () => {
     const html = await render(BaseLayout, { path: "/blog", current: "/blog" }, { default: "<p>x</p>" });
     expect(html).toContain("<title>Blog — Krzysztof Rudnicki</title>");
     expect(html).toContain('<link rel="alternate" type="text/markdown" href="/blog.md" />');
-    expect(html).toContain('<main class="page"><nav class="tabs site-nav"');
+    expect(html).toContain('<main class="page"><nav class="tabs page-actions site-nav"');
     expect(html).toContain('<footer class="site-footer"><kuhy-credit placement="above" align="end"');
     expect(html).toMatch(/<meta name="build-id" content="[0-9a-f]{7,}">/);
   });
@@ -208,11 +208,10 @@ describe("the picked logo", () => {
     }
   });
 
-  it("is the first thing in the nav, as a decorative mark", async () => {
-    const nav = (await render(IndexPage)).split('<nav class="tabs site-nav"')[1]?.split("</nav>")[0] ?? "";
-    expect(nav).toMatch(/^[^<]*<svg [^>]*class="site-nav__mark" width="28" height="28" aria-hidden="true">/);
-    // In the page itself, in whole units: no request, and no bytes no eye can see.
-    expect(nav.split("</svg>")[0]).not.toMatch(/\d\.\d|id=/);
+  it("is not drawn in the page: the nav is only its links", async () => {
+    const nav = (await render(IndexPage)).split('<nav class="tabs page-actions site-nav"')[1]?.split("</nav>")[0] ?? "";
+    expect(nav).toMatch(/^[^<]*<a href="\/" class="active"/);
+    expect(nav).not.toContain('viewBox="0 0 512 512"');
   });
 
   it("is the og:image of the home page", async () => {

@@ -46,24 +46,13 @@ textarea {
   align-items: center;
   gap: var(--space-2);
 }
-/* The posts are a bar at the top, never at the side. */
-.posts-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  align-items: center;
-  margin-bottom: var(--space-4);
-}
-.posts-bar h1 {
-  margin: 0;
-}
+/* The posts are a row above the form, never at the side. */
 .posts {
   display: flex;
-  flex: 1 1 15rem;
   flex-wrap: wrap;
   gap: var(--space-1);
   list-style: none;
-  margin: 0;
+  margin: 0 0 var(--space-4);
   padding: 0;
 }
 /* The title over its date, both at the start of the row. */
