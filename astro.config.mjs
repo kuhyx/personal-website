@@ -4,6 +4,7 @@ import { defineConfig } from "astro/config";
 import { coarseCreditLogo, oneResponse } from "./scripts/one-response.ts";
 import { rehypeExternalLinks } from "./src/lib/rehype-external-links.ts";
 import { rehypeHighlightLite } from "./src/lib/rehype-highlight-lite.ts";
+import { rehypeTaskLabels } from "./src/lib/rehype-task-labels.ts";
 
 /**
  * The commit this build is from, stamped into every page as
@@ -40,7 +41,7 @@ export default defineConfig({
     processor: unified({
       gfm: true,
       smartypants: false,
-      rehypePlugins: [rehypeHighlightLite, rehypeExternalLinks],
+      rehypePlugins: [rehypeHighlightLite, rehypeExternalLinks, rehypeTaskLabels],
     }),
   },
   vite: {

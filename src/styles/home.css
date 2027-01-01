@@ -18,6 +18,14 @@
   flex-wrap: wrap;
 }
 
+/* The address and each project name are targets of their own (WCAG 2.5.5). */
+.hero__links > a:not([class]),
+.project-card h3 a {
+  display: block;
+  min-height: 2.75rem;
+  align-content: center;
+}
+
 /* The live-rendered half of the projects section: a mount point for
    lib/projects.ts that must not add a box of its own. */
 .projects__body {

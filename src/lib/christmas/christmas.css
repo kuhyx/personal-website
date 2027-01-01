@@ -24,9 +24,11 @@ html[data-sky-moves] body {
     --bg: color-mix(in srgb, #f6f4f3, #d6cbdc var(--xmas-dark));
     --surface-1: color-mix(in srgb, #fcfbfb, #e2d9e6 var(--xmas-dark));
     --border: color-mix(in srgb, #e0dad7, #bfb2c8 var(--xmas-dark));
-    --text-muted: color-mix(in srgb, #70625b, #4d4253 var(--xmas-dark));
-    --accent: color-mix(in srgb, #b8862e, #7d5510 var(--xmas-dark));
+    /* 7:1 on the page and its surfaces from noon to full dusk. */
+    --text-muted: color-mix(in srgb, #5c504b, #332a38 var(--xmas-dark));
+    --accent: color-mix(in srgb, #674e1a, #3d2e0f var(--xmas-dark));
     --accent-text: var(--accent);
+    --focus-ring: var(--accent);
   }
 }
 
@@ -40,12 +42,15 @@ html[data-sky-moves] body {
 html[data-sky="night"] {
   --bg: #12182c;
   --text: #eceae9;
-  --text-muted: #a9adc2;
+  --text-muted: #c6c0bc;
   --border: #37405f;
   --surface-1: #1b2340;
   --surface-2: #27304f;
-  --accent: #d9a441;
-  --accent-text: #d9a441;
+  /* The night replaces a light theme too, so every role it draws with is set:
+     the dark theme's own, 7:1 on these surfaces. */
+  --accent: #e2bc68;
+  --accent-text: #e2bc68;
+  --focus-ring: #e2bc68;
 }
 
 /* A starry strip at the top, there at night. Negative z-index: it
@@ -188,7 +193,6 @@ html[data-sky="night"] .xmas-tree-button svg {
 
 .xmas-tree a:hover,
 .xmas-tree a:focus-visible {
-  outline: none;
   filter: drop-shadow(0 0 6px #fff);
 }
 

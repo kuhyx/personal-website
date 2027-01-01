@@ -81,3 +81,8 @@
     font-size: 0.8125rem;
   }
 }
+
+/* The night sky replaces a light theme too: ink on its light accent fill. */
+html[data-sky="night"] {
+  --on-fill: #211d1b;
+}

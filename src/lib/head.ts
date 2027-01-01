@@ -57,7 +57,7 @@ export function renderHead(meta: PageMeta): string {
     lines.push(tag("property", "article:published_time", meta.publishedAt));
   }
   lines.push(`<link rel="canonical" href="${escapeHtml(absoluteUrl(meta.path))}" />`);
-  return lines.join("\n    ");
+  return lines.join("");
 }
 
 /** Page metadata for a single post. */

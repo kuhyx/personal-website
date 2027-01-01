@@ -24,7 +24,10 @@ a {
   text-decoration: none;
 }
 
-a:hover {
+/* A link among words is told apart by more than its colour (WCAG 1.4.1). */
+a:hover,
+p > a:not([class]),
+li > a:not([class]) {
   text-decoration: underline;
 }
 
@@ -87,7 +90,7 @@ h2 {
   padding: 0;
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
+  white-space: normal;
   border: 0;
 }
 

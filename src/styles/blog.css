@@ -27,6 +27,14 @@
   color: var(--text);
 }
 
+/* A whole title is a target of its own (WCAG 2.5.5). */
+.blog__entry h2 a {
+  display: inline-block;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  align-content: center;
+}
+
 .blog__entry h2 a:hover {
   color: var(--accent);
 }
@@ -120,7 +128,14 @@
   width: 100%;
 }
 
+.prose td {
+  overflow-wrap: anywhere;
+}
+
+/* Code wraps: nothing scrolls sideways, also at 320 px (WCAG 1.4.10). */
 .prose pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   overflow-x: auto;
   margin-block: var(--space-3);
   line-height: 1.5;

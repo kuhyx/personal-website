@@ -19,7 +19,8 @@ import { SITE_TITLE } from "./site";
  */
 export const NOT_FOUND_ROUTE = "/404";
 
-const SEPARATOR = "\n    ";
+// No indentation: every page has to fit its first response (one-response.ts).
+const SEPARATOR = "";
 
 /** Links every page carries: the AI Catalog and llms.txt (AR-FIND-04, AR-READ-06). */
 const DISCOVERY_LINKS = [
