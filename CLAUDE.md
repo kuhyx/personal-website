@@ -9,6 +9,6 @@ Before writing, editing or reviewing ANY post in `src/content/blog/`, load the `
 - nightly: `scripts/nightly.sh`
 - test-changed: `scripts/test_changed.sh`
 - lint: n/a: dropped (kuhy, 2026-11-27)
-- coverage: n/a: dropped (kuhy, 2026-11-27)
-- coverage-gaps: n/a: dropped (kuhy, 2026-11-27)
+- coverage: `pnpm run coverage`
+- coverage-gaps: `coverage-gaps coverage/lcov.info`
 - deploy: `scripts/deploy.sh`
