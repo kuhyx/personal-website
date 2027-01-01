@@ -9,17 +9,10 @@
  */
 
 import repoLanguages from "../data/repo-languages.json";
+import { ALWAYS_SHOW, NEVER_SHOW } from "./curation";
 
 const GITHUB_USER = "kuhyx";
 const REPOS_URL = `https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&sort=pushed`;
-
-// Curation on top of the default "non-archived, non-fork" rule: some archived
-// repos are still worth showing (e.g. university/hackathon work referenced in
-// the CV), and some non-archived ones are noise.
-const ALWAYS_SHOW = new Set(["ARAI", "WUT_Computer_Science"]);
-// ksiegowosc: kuhy, 2026-12-24, no Books on the public site.
-const NEVER_SHOW = new Set(["testsAndMisc-archive", "ksiegowosc"]);
-
 
 /** What went wrong fetching the feed, for tailored UI messages. */
 export type GithubErrorKind = "rate-limit" | "http" | "network";
