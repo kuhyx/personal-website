@@ -90,6 +90,11 @@
   gap: var(--space-1);
 }
 
+.project-card__langs li + li::before,
+.project-card__topics li + li::before {
+  content: "· ";
+}
+
 .project-card__homepage {
   margin-top: var(--space-2);
 }

@@ -69,7 +69,7 @@ function glyphLine(doc: Document, icon: string, label: string, className: string
 
 function list(doc: Document, className: string, items: readonly string[]): HTMLUListElement {
   const ul = element(doc, "ul", undefined, className);
-  ul.append(...items.map((item) => element(doc, "li", item, "pill")));
+  ul.append(...items.map((item) => element(doc, "li", item)));
   return ul;
 }
 
