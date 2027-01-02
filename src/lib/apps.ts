@@ -143,7 +143,7 @@ function setGlyph(button: HTMLButtonElement, icon: string, label: string): void 
 function clearButton(doc: Document, app: CatalogApp, stores: Stores): HTMLButtonElement {
   const button = doc.createElement("button");
   button.type = "button";
-  button.className = "icon-btn on-image app-card__clear";
+  button.className = "btn app-card__clear";
   const rest = (): void => {
     delete button.dataset.armed;
     setGlyph(button, glyphs.clear, `Delete what I saved in ${app.title}`);
